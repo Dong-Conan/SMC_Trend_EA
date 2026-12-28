@@ -1,0 +1,14 @@
+# Local build/scratch artifacts
+tmp/
+*.tmp
+*.log
+*.html
+*.png
+*.set.bak
+.DS_Store
+__pycache__/
+*.pyc
+!dist/compile.log
+
+# Optional local venue artifacts (kept out of the repo)
+dist/*.zip

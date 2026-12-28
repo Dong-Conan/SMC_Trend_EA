@@ -1,0 +1,57 @@
+﻿
+
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: compiling D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\Types.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\Inputs.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\SuperTrend.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\EmaTrend.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\SmcFilter.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\RiskManager.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\DailyLossGuard.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\TradeExecutor.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\TradeExecutor.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh
+D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Object.mqh
+D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Object.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\StdLibErr.mqh
+D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\OrderInfo.mqh
+D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\HistoryOrderInfo.mqh
+D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\PositionInfo.mqh
+D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\DealInfo.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\InstanceLock.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\Journal.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\SignalEngine.mqh
+ : information: generating code
+ : information: generating code 3%
+ : information: generating code 6%
+ : information: generating code 9%
+ : information: generating code 12%
+ : information: generating code 15%
+ : information: generating code 18%
+ : information: generating code 21%
+ : information: generating code 24%
+ : information: generating code 27%
+ : information: generating code 30%
+ : information: generating code 33%
+ : information: generating code 36%
+ : information: generating code 39%
+ : information: generating code 42%
+ : information: generating code 45%
+ : information: generating code 48%
+ : information: generating code 51%
+ : information: generating code 54%
+ : information: generating code 57%
+ : information: generating code 60%
+ : information: generating code 63%
+ : information: generating code 66%
+ : information: generating code 69%
+ : information: generating code 72%
+ : information: generating code 75%
+ : information: generating code 78%
+ : information: generating code 81%
+ : information: generating code 84%
+ : information: generating code 87%
+ : information: generating code 90%
+ : information: generating code 93%
+ : information: generating code 95%
+ : information: generating code 100%
+ : information: code generated
+Result: 0 errors, 0 warnings, 1064 ms elapsed, cpu='X64 Regular'

@@ -1,0 +1,53 @@
+; SMC Trend EA v1.0.0 - USDJPY M5 preset (conservative defaults: flip-only entry + fixed 150-point SL + RR 2.0)
+; NOT backtest-validated (neither this M5 preset nor the new defaults were backtested); old defaults lost ~99% on M1.
+; Demo/Strategy Tester only until independent out-of-sample and real-cost validation. See docs/TEST_REPORT.md.
+; Load in Strategy Tester / EA Inputs: "Load" -> this file.
+; Values match src/Inputs.mqh defaults; review InpMaxSpreadPoints, risk, session filters and symbol digits for your broker.
+InpStAtrPeriod=10
+InpStMultiplier=3.0
+InpStPriceSource=0
+InpSignalHistoryBars=1000
+InpEmaFastPeriod=20
+InpEmaSlowPeriod=50
+InpRequireBothSlopes=true
+InpAllowBuy=true
+InpAllowSell=true
+InpEntryMode=0
+InpExitOnEmaCross=false
+InpCooldownSeconds=0
+InpHtfMode=0
+InpHtfTimeframe=16385
+InpHtfFastPeriod=50
+InpHtfSlowPeriod=200
+InpUseSpreadFilter=true
+InpMaxSpreadPoints=20
+InpSmcMode=0
+InpSmcSwingLookback=5
+InpSmcInternalLookback=2
+InpSmcRangeLookback=50
+InpSmcZoneLookback=100
+InpSmcRetestBars=5
+InpSmcTriggerBars=5
+InpSmcDisplacementAtr=1.0
+InpRiskMode=1
+InpRiskPercent=0.5
+InpFixedLots=0.10
+InpMaxTotalLots=0.0
+InpMaxPositionsPerSymbol=3
+InpUseDailyLossLimit=true
+InpDailyLossLimitPct=15.0
+InpCloseOnDailyLoss=false
+InpSlMode=1
+InpSlAtrMultiplier=1.5
+InpSlFixedPoints=150
+InpTpMode=0
+InpTpRiskReward=2.0
+InpTpAtrMultiplier=3.0
+InpTpFixedPoints=300
+InpMagicNumber=20261228
+InpSlippagePoints=20
+InpMaxRetries=3
+InpEnableChartLock=true
+InpLockTimeoutSeconds=15
+InpEnableJournal=true
+InpVerboseLog=false
