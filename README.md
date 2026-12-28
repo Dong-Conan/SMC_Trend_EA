@@ -5,6 +5,7 @@
 - 规格基线：[docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md)（实现与验收的唯一基线）
 - 当前状态：**v1.11 已通过编译（0 errors / 0 warnings，最新重编译 140,092 bytes）和第 3 轮 USDJPY M1 回测。v1.11 调整期望值自适应规则：前 15 笔已平仓交易只积累样本、不闸门不缩放；满 15 笔后 E>0 按 E[R] 缩放风险，E≤0 时禁止正常仓位但允许 1 笔小仓试探（默认 0.10% 净值、最低手数保底），以便样本继续积累并恢复。** 最新回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD，请求 1:1000、沙盒报告显示 1:500）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68：规则可连续运行、不再出现吸收态，但策略仍为负期望，不可据此认为已盈利或直接用于真实资金。
 - P0 前置研究（2026-12-29，只读、未改 EA）：退出 MFE/MAE 与 SuperTrend 反转后的 5/15/30/60/120 分钟/持有到 TP-SL 反事实事件研究表明，全局延迟平仓均不显著，唯一较弱候选是“弱盈利仓位（MFE≤0.5R）有条件多持有一段时间”，尚需 P1 离线验证；详见 [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md)。
+- P1 预注册研究（2026-12-29，只读、未改 EA）：对弱盈利 ST_REVERSE 仓位检验“延迟 60 分钟”（B）与“延迟 60 分钟 + 成本感知保本守卫”（C）。两者均未通过锁定的 OOS 门槛（B：Δ净 +21.62 USD，但单笔 Δnet_R 95% CI 下界 -0.0062R；C：OOS Δ净 -0.85 USD）；按预注册判定不进入 P2、不改退出逻辑。详见 [docs/P1_EXIT_AB_REPORT.md](docs/P1_EXIT_AB_REPORT.md) 与 [docs/P1_PREREGISTRATION.md](docs/P1_PREREGISTRATION.md)。
 
 ---
 
@@ -206,6 +207,8 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 | [docs/RISK_NOTES.md](docs/RISK_NOTES.md) | 风险、仓位、日亏损、执行与自营注意事项 |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | 编译、单元测试、USDJPY M1 基线回测结果、根因分析与未完成验证清单 |
 | [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md) | P0 前置研究：退出 MFE/MAE 与 SuperTrend 反转反事实分析（只读，未改交易逻辑） |
+| [docs/P1_PREREGISTRATION.md](docs/P1_PREREGISTRATION.md) | P1 退出规则 A/B/C 预注册（运行前提交，锁定规则、样本外门槛与判定口径） |
+| [docs/P1_EXIT_AB_REPORT.md](docs/P1_EXIT_AB_REPORT.md) | P1 研究报告：A/B/C 事件级对照结果与 OOS 门槛判定（只读，未改交易逻辑） |
 
 ---
 
@@ -217,6 +220,7 @@ SMC_Trend_EA/
 ├─ presets/    USDJPY M1 / M5 参数预设（.set，v1.11 默认：翻转 + 固定 150 points 止损 + 期望值自适应（最小样本 15、试探风险 0.10%）+ 35% 保证金上限）
 ├─ tests/      逻辑测试与参考实现
 ├─ tools/      构建/测试辅助工具
+├─ research/   只读研究脚本与结果（P0 退出事件研究、P1 预注册 A/B/C 对照）
 ├─ docs/       规格、调研与用户文档
 └─ dist/       编译输出（若已生成）
 ```

@@ -1,0 +1,300 @@
+{
+  "config": {
+    "horizon_min": 60,
+    "mfe_cap_R": 0.5,
+    "spread_price": 0.001,
+    "bootstrap": 2000,
+    "seed": 20261229,
+    "baseline": "research/p1_exit_ab/out/baseline",
+    "out": "research\\p1_exit_ab\\out\\ab",
+    "preregistration": "docs/P1_PREREGISTRATION.md"
+  },
+  "baseline": {
+    "n_trades": 1151,
+    "net_usd": -100.84,
+    "gross_usd": -3.62,
+    "commission_usd": -96.28,
+    "swap_usd": -0.94,
+    "final_balance_from_1000": 899.16,
+    "exit_types": {
+      "ST_REVERSE": 1074,
+      "TP": 52,
+      "SL": 25
+    },
+    "eligible_B_ST_trades": 650,
+    "eligible_C_trades": 24,
+    "sample_counts": {
+      "IS": 643,
+      "OOS": 508
+    },
+    "IS_net_usd": -39.63,
+    "OOS_net_usd": -61.21
+  },
+  "results": {
+    "all": {
+      "B": {
+        "n_all": 1151,
+        "n_affected": 650,
+        "affected_share_pct": 56.5,
+        "total_delta_net_usd": 25.84,
+        "mean_delta_net_R_per_baseline_trade": 0.0251,
+        "ci95_mean_delta_net_R_per_baseline_trade": [
+          -0.0041,
+          0.0568
+        ],
+        "mean_delta_net_R_affected": 0.0445,
+        "median_delta_net_R_affected": -0.0213,
+        "total_delta_net_usd_affected": 25.84,
+        "delta_net_R_affected": {
+          "n": 650,
+          "mean": 0.0445,
+          "median": -0.0213,
+          "std": 0.6807,
+          "min": -1.9688,
+          "max": 2.8673
+        },
+        "pct_affected_delta_positive": 48.0,
+        "best_day": "2026-12-16",
+        "best_day_delta_net_usd": 5.81,
+        "delta_net_usd_excluding_best_day": 20.03,
+        "reason_counts_affected": {
+          "TIME": 443,
+          "SL": 188,
+          "TP": 18,
+          "MTM_END": 1
+        },
+        "hold_extra_min_affected": {
+          "n": 650,
+          "mean": 70.64,
+          "median": 60.0,
+          "std": 250.8651,
+          "min": 0.0,
+          "max": 2943.0
+        },
+        "unresolved_affected": 1
+      },
+      "C": {
+        "n_all": 1151,
+        "n_affected": 24,
+        "affected_share_pct": 2.1,
+        "total_delta_net_usd": 0.98,
+        "mean_delta_net_R_per_baseline_trade": 0.0002,
+        "ci95_mean_delta_net_R_per_baseline_trade": [
+          -0.0016,
+          0.0032
+        ],
+        "mean_delta_net_R_affected": 0.011,
+        "median_delta_net_R_affected": -0.0526,
+        "total_delta_net_usd_affected": 0.98,
+        "delta_net_R_affected": {
+          "n": 24,
+          "mean": 0.011,
+          "median": -0.0526,
+          "std": 0.3261,
+          "min": -0.1596,
+          "max": 1.4842
+        },
+        "pct_affected_delta_positive": 8.3,
+        "best_day": "2026-10-07",
+        "best_day_delta_net_usd": 1.38,
+        "delta_net_usd_excluding_best_day": -0.4,
+        "reason_counts_affected": {
+          "BREAKEVEN_GUARD": 22,
+          "TIME": 2
+        },
+        "hold_extra_min_affected": {
+          "n": 24,
+          "mean": 13.3333,
+          "median": 3.0,
+          "std": 19.4549,
+          "min": 0.0,
+          "max": 60.0
+        },
+        "unresolved_affected": 0
+      }
+    },
+    "IS": {
+      "B": {
+        "n_all": 643,
+        "n_affected": 336,
+        "affected_share_pct": 52.3,
+        "total_delta_net_usd": 4.22,
+        "mean_delta_net_R_per_baseline_trade": 0.0088,
+        "ci95_mean_delta_net_R_per_baseline_trade": [
+          -0.0285,
+          0.0479
+        ],
+        "mean_delta_net_R_affected": 0.0167,
+        "median_delta_net_R_affected": -0.0995,
+        "total_delta_net_usd_affected": 4.22,
+        "delta_net_R_affected": {
+          "n": 336,
+          "mean": 0.0167,
+          "median": -0.0995,
+          "std": 0.7219,
+          "min": -1.9688,
+          "max": 2.8673
+        },
+        "pct_affected_delta_positive": 44.6,
+        "best_day": "2026-10-08",
+        "best_day_delta_net_usd": 5.24,
+        "delta_net_usd_excluding_best_day": -1.02,
+        "reason_counts_affected": {
+          "TIME": 207,
+          "SL": 118,
+          "TP": 11
+        },
+        "hold_extra_min_affected": {
+          "n": 336,
+          "mean": 71.0804,
+          "median": 60.0,
+          "std": 269.519,
+          "min": 0.0,
+          "max": 2910.0
+        },
+        "unresolved_affected": 0
+      },
+      "C": {
+        "n_all": 643,
+        "n_affected": 10,
+        "affected_share_pct": 1.6,
+        "total_delta_net_usd": 1.83,
+        "mean_delta_net_R_per_baseline_trade": 0.0018,
+        "ci95_mean_delta_net_R_per_baseline_trade": [
+          -0.0011,
+          0.007
+        ],
+        "mean_delta_net_R_affected": 0.117,
+        "median_delta_net_R_affected": -0.0474,
+        "total_delta_net_usd_affected": 1.83,
+        "delta_net_R_affected": {
+          "n": 10,
+          "mean": 0.117,
+          "median": -0.0474,
+          "std": 0.4965,
+          "min": -0.1596,
+          "max": 1.4842
+        },
+        "pct_affected_delta_positive": 20.0,
+        "best_day": "2026-10-07",
+        "best_day_delta_net_usd": 1.38,
+        "delta_net_usd_excluding_best_day": 0.45,
+        "reason_counts_affected": {
+          "BREAKEVEN_GUARD": 8,
+          "TIME": 2
+        },
+        "hold_extra_min_affected": {
+          "n": 10,
+          "mean": 17.6,
+          "median": 9.5,
+          "std": 23.3628,
+          "min": 0.0,
+          "max": 60.0
+        },
+        "unresolved_affected": 0
+      }
+    },
+    "OOS": {
+      "B": {
+        "n_all": 508,
+        "n_affected": 314,
+        "affected_share_pct": 61.8,
+        "total_delta_net_usd": 21.62,
+        "mean_delta_net_R_per_baseline_trade": 0.0458,
+        "ci95_mean_delta_net_R_per_baseline_trade": [
+          -0.0062,
+          0.0942
+        ],
+        "mean_delta_net_R_affected": 0.0741,
+        "median_delta_net_R_affected": 0.0323,
+        "total_delta_net_usd_affected": 21.62,
+        "delta_net_R_affected": {
+          "n": 314,
+          "mean": 0.0741,
+          "median": 0.0323,
+          "std": 0.6334,
+          "min": -1.2234,
+          "max": 2.3871
+        },
+        "pct_affected_delta_positive": 51.6,
+        "best_day": "2026-12-16",
+        "best_day_delta_net_usd": 5.81,
+        "delta_net_usd_excluding_best_day": 15.81,
+        "reason_counts_affected": {
+          "TIME": 236,
+          "SL": 70,
+          "TP": 7,
+          "MTM_END": 1
+        },
+        "hold_extra_min_affected": {
+          "n": 314,
+          "mean": 70.1688,
+          "median": 60.0,
+          "std": 229.6615,
+          "min": 0.0,
+          "max": 2943.0
+        },
+        "unresolved_affected": 1
+      },
+      "C": {
+        "n_all": 508,
+        "n_affected": 14,
+        "affected_share_pct": 2.8,
+        "total_delta_net_usd": -0.85,
+        "mean_delta_net_R_per_baseline_trade": -0.0018,
+        "ci95_mean_delta_net_R_per_baseline_trade": [
+          -0.0029,
+          -0.0009
+        ],
+        "mean_delta_net_R_affected": -0.0648,
+        "median_delta_net_R_affected": -0.0529,
+        "total_delta_net_usd_affected": -0.85,
+        "delta_net_R_affected": {
+          "n": 14,
+          "mean": -0.0648,
+          "median": -0.0529,
+          "std": 0.0514,
+          "min": -0.1505,
+          "max": -0.0106
+        },
+        "pct_affected_delta_positive": 0.0,
+        "best_day": "2026-11-02",
+        "best_day_delta_net_usd": 0.0,
+        "delta_net_usd_excluding_best_day": -0.85,
+        "reason_counts_affected": {
+          "BREAKEVEN_GUARD": 14
+        },
+        "hold_extra_min_affected": {
+          "n": 14,
+          "mean": 10.2857,
+          "median": 2.5,
+          "std": 16.3633,
+          "min": 0.0,
+          "max": 53.0
+        },
+        "unresolved_affected": 0
+      }
+    }
+  },
+  "decision": {
+    "B": {
+      "checks": {
+        "total_delta_net_usd_gt_0": true,
+        "ci95_lower_gt_0": false,
+        "affected_oos_n_ge_30": true,
+        "delta_excluding_best_day_gt_0": true
+      },
+      "pass_oos_gate": false
+    },
+    "C": {
+      "checks": {
+        "total_delta_net_usd_gt_0": false,
+        "ci95_lower_gt_0": false,
+        "affected_oos_n_ge_30": false,
+        "delta_excluding_best_day_gt_0": false
+      },
+      "pass_oos_gate": false
+    }
+  },
+  "pass_any": false
+}
