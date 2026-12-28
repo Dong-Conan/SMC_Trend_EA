@@ -472,12 +472,19 @@ public:
            }
          if(candidateSteps > capSteps)
             candidateSteps = capSteps;
-         if(candidateSteps < minSteps)
-           {
-            reason = "below_min_lot";
-            return(false);
-           }
-        }
+        if(candidateSteps < minSteps)
+          {
+           if(!spec.allowMinLotOverRisk)
+             {
+              reason = "below_min_lot";
+              return(false);
+             }
+           // Probe mode: risk budget is below one broker step. Open the smallest
+           // tradable volume (still subject to capacity/margin caps) so the
+           // expectancy sample can recover. Reported risk uses actual lots.
+           candidateSteps = minSteps;
+          }
+       }
       else if(spec.riskMode == RISK_MODE_FIXED_LOT)
         {
          if(!IsPositiveFinite(spec.fixedLots))

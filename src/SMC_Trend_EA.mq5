@@ -5,7 +5,7 @@
 //| For research / demo testing only. No profit guarantee.           |
 //+------------------------------------------------------------------+
 #property copyright "SMC Trend EA"
-#property version   "1.10"
+#property version   "1.11"
 #property description "SuperTrend + EMA trend EA with optional HTF EMA, native SMC filter, spread filter, risk sizing, position limits and daily loss guard."
 #property description "Attach to one chart per symbol/timeframe. Only positions with InpMagicNumber are managed."
 
@@ -184,6 +184,10 @@ bool ValidateInputs(string &reason)
      { reason = "InpRiskPercent must be in (0, 100]"; return false; }
    if(!MathIsValidNumber(InpMaxMarginUsagePct) || InpMaxMarginUsagePct < 0.0 || InpMaxMarginUsagePct > 100.0)
      { reason = "InpMaxMarginUsagePct must be in [0, 100] (0 = off)"; return false; }
+   if(InpExpectancyMinSamples < 0 || InpExpectancyMinSamples > 100000)
+     { reason = "InpExpectancyMinSamples must be in [0, 100000]"; return false; }
+   if(!MathIsValidNumber(InpExpectancyProbeRiskPct) || InpExpectancyProbeRiskPct <= 0.0 || InpExpectancyProbeRiskPct > 100.0)
+     { reason = "InpExpectancyProbeRiskPct must be in (0, 100]"; return false; }
    if(InpMaxTotalLots < 0.0)
      { reason = "InpMaxTotalLots must be >= 0 (0 = unlimited)"; return false; }
    if(InpMaxPositionsPerSymbol < 1 || InpMaxPositionsPerSymbol > 100)
@@ -244,6 +248,7 @@ SizingSpec MakeSizingSpec()
    s.maxPositions  = InpMaxPositionsPerSymbol;
    s.maxMarginUsagePct = InpMaxMarginUsagePct;
    s.ownMarginUsed = 0.0;
+   s.allowMinLotOverRisk = false;
    return s;
   }
 
@@ -368,12 +373,17 @@ void SyncExpectancy()
      {
       string gate = "";
       bool allowed = g_sizer.EntryAllowed(gate);
-      g_log.Info("EXPECTANCY", StringFormat("state n=%d sumR=%.4f E=%.4fR | entries=%s | multiplier=%.4f",
-                                            g_sizer.Count(), g_sizer.SumR(), g_sizer.ExpectancyR(),
+      g_log.Info("EXPECTANCY", StringFormat("state n=%d/%d sumR=%.4f E=%.4fR | mode=%s | entries=%s | multiplier=%.4f",
+                                            g_sizer.Count(), g_sizer.MinSamples(),
+                                            g_sizer.SumR(), g_sizer.ExpectancyR(),
+                                            g_sizer.ModeName(),
                                             (allowed ? "allowed" : "blocked"),
                                             g_sizer.RiskMultiplier()));
       if(!allowed)
          g_log.Info("EXPECTANCY", StringFormat("new entries blocked: %s", gate));
+      else if(g_sizer.IsProbe())
+         g_log.Info("EXPECTANCY", StringFormat("probe mode: entries limited to one reduced-size position (probePct=%.2f%%)",
+                                               InpExpectancyProbeRiskPct));
      }
    if(syncErr != "")
       g_log.Warn("EXPECTANCY", syncErr);
@@ -405,6 +415,7 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
       g_log.Info("ENTRY", StringFormat("SKIP %s: %s", sdir, gateReason));
       return;
      }
+   bool probeMode = (InpUseExpectancySizing && g_sizer.IsProbe());
    if(InpCooldownSeconds > 0 && g_lastEntryServerTime > 0 &&
       (TimeCurrent() - g_lastEntryServerTime) < InpCooldownSeconds)
      {
@@ -443,6 +454,11 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
 
    //--- Position count cap (own magic, this symbol only).
    int ownCount = g_exec.CountPositions(_Symbol, InpMagicNumber, -1);
+   if(probeMode && ownCount >= 1)
+     {
+      g_log.Info("ENTRY", StringFormat("SKIP %s: probe mode allows one position only (%d open)", sdir, ownCount));
+      return;
+     }
    if(ownCount >= InpMaxPositionsPerSymbol)
      {
       g_log.Info("ENTRY", StringFormat("SKIP %s: max positions per symbol reached (%d/%d)",
@@ -494,7 +510,28 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
    SizingSpec sizing;
    sizing = MakeSizingSpec();
    double appliedRiskPct = 0.0;
-   if(InpUseExpectancySizing && InpRiskMode == RISK_MODE_PERCENT_EQUITY)
+   if(probeMode)
+     {
+      // E<=0 after enough closed trades: no normal entry, only a small probe
+      // position so the realised-R sample can keep growing and recover.
+      double probePct = InpExpectancyProbeRiskPct;
+      if(InpRiskMode == RISK_MODE_PERCENT_EQUITY && InpRiskPercent < probePct)
+         probePct = InpRiskPercent;
+      if(!MathIsValidNumber(probePct) || probePct <= 0.0)
+        {
+         g_log.Info("ENTRY", StringFormat("SKIP %s: effective probe risk %.6f%% is not positive", sdir, probePct));
+         return;
+        }
+      if(probePct > 100.0)
+         probePct = 100.0;
+      appliedRiskPct = probePct;
+      sizing.riskMode = RISK_MODE_PERCENT_EQUITY;
+      sizing.riskPercent = appliedRiskPct;
+      // Probe risk budget can be below one broker volume step; allow the minimum lot
+      // (still subject to total-volume and 35% margin caps) so probes are not blocked.
+      sizing.allowMinLotOverRisk = true;
+     }
+   else if(InpUseExpectancySizing && InpRiskMode == RISK_MODE_PERCENT_EQUITY)
      {
       double multiplier = g_sizer.RiskMultiplier();
       appliedRiskPct = InpRiskPercent * multiplier;
@@ -507,6 +544,11 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
       if(appliedRiskPct > 100.0)
          appliedRiskPct = 100.0;
       sizing.riskPercent = appliedRiskPct;
+      // Once E[R] is active, a small positive E can produce a risk budget below one
+      // broker step. Use the minimum lot (within volume/margin caps) instead of
+      // stalling forever at below_min_lot with E frozen.
+      if(g_sizer.Count() >= g_sizer.MinSamples())
+         sizing.allowMinLotOverRisk = true;
      }
    if(InpMaxMarginUsagePct > 0.0)
      {
@@ -564,9 +606,10 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
       else if(trackErr != "")
          g_log.Warn("EXPECTANCY", trackErr);
      }
-   g_log.Info("RISK", StringFormat("entry %s lots=%.2f riskMoney=%.2f effectiveRiskPct=%.3f%% | E=%.4fR n=%d | ownMargin=%.2f cap=%.1f%% equity=%.2f",
-                                   sdir, lots, riskMoney, appliedRiskPct,
-                                   g_sizer.ExpectancyR(), g_sizer.Count(),
+   double actualRiskPct = (equity > 0.0 ? riskMoney / equity * 100.0 : 0.0);
+   g_log.Info("RISK", StringFormat("entry %s lots=%.2f riskMoney=%.2f actualRiskPct=%.3f%% targetRiskPct=%.3f%% | mode=%s E=%.4fR n=%d/%d | ownMargin=%.2f cap=%.1f%% equity=%.2f",
+                                   sdir, lots, riskMoney, actualRiskPct, appliedRiskPct,
+                                   g_sizer.ModeName(), g_sizer.ExpectancyR(), g_sizer.Count(), g_sizer.MinSamples(),
                                    sizing.ownMarginUsed, InpMaxMarginUsagePct, equity));
   }
 
@@ -793,7 +836,7 @@ int OnInit()
      {
       bool tester = (MQLInfoInteger(MQL_TESTER) != 0 || MQLInfoInteger(MQL_OPTIMIZATION) != 0);
       string sizerErr = "";
-      if(!g_sizer.Init(_Symbol, InpMagicNumber, login, true, tester, sizerErr))
+      if(!g_sizer.Init(_Symbol, InpMagicNumber, login, true, tester, InpExpectancyMinSamples, sizerErr))
         {
          g_log.Error("INIT", StringFormat("Expectancy sizer initialization failed: %s", sizerErr));
          g_emaChart.Deinit();
@@ -808,10 +851,12 @@ int OnInit()
          g_log.Warn("EXPECTANCY", adoptErr);
       string gate = "";
       bool allowed = g_sizer.EntryAllowed(gate);
-      g_log.Info("EXPECTANCY", StringFormat("initialized n=%d E=%.4fR entries=%s multiplier=%.4f file=%s",
-                                            g_sizer.Count(), g_sizer.ExpectancyR(),
+      g_log.Info("EXPECTANCY", StringFormat("initialized n=%d/%d E=%.4fR mode=%s entries=%s multiplier=%.4f probePct=%.2f%% file=%s",
+                                            g_sizer.Count(), g_sizer.MinSamples(),
+                                            g_sizer.ExpectancyR(), g_sizer.ModeName(),
                                             (allowed ? "allowed" : "blocked"),
                                             g_sizer.RiskMultiplier(),
+                                            InpExpectancyProbeRiskPct,
                                             (tester ? "(tester: in-memory only)" : g_sizer.FilePath())));
       if(!allowed)
          g_log.Info("EXPECTANCY", StringFormat("new entries blocked: %s", gate));
@@ -840,7 +885,7 @@ int OnInit()
          g_log.Warn("INIT", StringFormat("EventSetTimer(1) failed err=%d; lock renewed on ticks only", GetLastError()));
      }
 
-   g_log.Info("INIT", StringFormat("SMC Trend EA v1.10 on %s %s | magic=%s | ST(%d,%.2f,%s) | EMA(%d,%d,bothSlopes=%s) | entry=%s | buy=%s sell=%s | EMAcrossExit=%s | HTF=%s | SMC=%s | spreadFilter=%s max=%d | risk=%s pct=%.2f fixed=%.2f maxLots=%.2f maxPos=%d | expSizing=%s maxMargin=%.1f%% | SL=%s %.2f/%.2f | TP=%s %.2f/%.3f/%.2f | dailyLoss=%s %.2f%% close=%s | hedge=%s | lock=%s(%ds)",
+   g_log.Info("INIT", StringFormat("SMC Trend EA v1.11 on %s %s | magic=%s | ST(%d,%.2f,%s) | EMA(%d,%d,bothSlopes=%s) | entry=%s | buy=%s sell=%s | EMAcrossExit=%s | HTF=%s | SMC=%s | spreadFilter=%s max=%d | risk=%s pct=%.2f fixed=%.2f maxLots=%.2f maxPos=%d | expSizing=%s minSamples=%d probePct=%.2f%% maxMargin=%.1f%% | SL=%s %.2f/%.2f | TP=%s %.2f/%.3f/%.2f | dailyLoss=%s %.2f%% close=%s | hedge=%s | lock=%s(%ds)",
                                     _Symbol, EnumToString(_Period), IntegerToString(InpMagicNumber),
                                     InpStAtrPeriod, InpStMultiplier, EnumToString(InpStPriceSource),
                                     InpEmaFastPeriod, InpEmaSlowPeriod, OnOff(InpRequireBothSlopes),
@@ -850,7 +895,7 @@ int OnInit()
                                     EnumToString(InpSmcMode),
                                     OnOff(InpUseSpreadFilter), InpMaxSpreadPoints,
                                     EnumToString(InpRiskMode), InpRiskPercent, InpFixedLots, InpMaxTotalLots, InpMaxPositionsPerSymbol,
-                                    OnOff(InpUseExpectancySizing), InpMaxMarginUsagePct,
+                                    OnOff(InpUseExpectancySizing), InpExpectancyMinSamples, InpExpectancyProbeRiskPct, InpMaxMarginUsagePct,
                                     EnumToString(InpSlMode), InpSlAtrMultiplier, InpSlFixedPoints,
                                     EnumToString(InpTpMode), InpTpRiskReward, InpTpAtrMultiplier, InpTpFixedPoints,
                                     OnOff(InpUseDailyLossLimit), InpDailyLossLimitPct, OnOff(InpCloseOnDailyLoss),

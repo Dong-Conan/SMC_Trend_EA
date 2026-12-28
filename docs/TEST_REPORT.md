@@ -3,7 +3,7 @@
 - 报告日期：2026-12-28（Asia/Hong_Kong）
 - 工具链：MetaEditor / MetaTrader 5 build 6410（X64 Regular，64-bit），MetaEditor 输出 `Result: 0 errors, 0 warnings`
 - 目标平台：MetaTrader 5，Hedging 账户
-- **总体结论：源码已通过编译与静态/单元测试；v1.0.x 的保守默认在 USDJPY M1 上为明显负期望（无期望值模块时约 -32.88%，旧默认约 -98.96%）；v1.10 的期望值自适应模块虽把回测亏损限制在 -0.16%，但原因是首笔亏损后按规则永久停止开仓（仅 1 笔交易）。不可据此认为策略已盈利或可直接用于真实资金。**
+- **总体结论：源码已通过编译与参考测试；v1.0.x 的保守默认在 USDJPY M1 上为明显负期望（无期望值模块时约 -32.88%，旧默认约 -98.96%）；v1.10 因“无最小样本 + E≤0 禁开仓”只成交 1 笔（-0.16%）；v1.11 引入最小样本 15 笔 + E≤0 小仓试探后成交 1,151 笔、期末 -10.08%，规则可连续运行但策略仍为负期望。不可据此认为策略已盈利或可直接用于真实资金。**
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
-| 主 EA 编译 | **通过**：`0 errors, 0 warnings`，1064 ms，生成 `dist/SMC_Trend_EA.ex5`（112,008 bytes） | `dist/compile.log`（默认参数调整后重新编译） |
-| SuperTrend/信号参考测试 | **通过**：13 passed, 0 failed, 13 total | `tests/test_signal_reference.py` |
-| SMC 参考测试 | **通过**：Ran 54 tests, OK | `tests/test_smc_reference.py` |
+| 主 EA 编译（最新 v1.11） | **通过**：`0 errors, 0 warnings`，生成 `dist/SMC_Trend_EA.ex5`（140,092 bytes） | `dist/compile.log`（v1.11 文档同步前重编译） |
+| SuperTrend/信号参考测试 | **通过**：13 passed, 0 failed, 13 total | `tests/test_signal_reference.py`（v1.11 重跑） |
+| SMC 参考测试 | **通过**：Ran 54 tests, OK | `tests/test_smc_reference.py`（v1.11 重跑） |
 | 编译方式 | `powershell -NoProfile -ExecutionPolicy Bypass -File tools/compile.ps1 -MaxAttempts 40`（第 2 次尝试成功；首次为环境启动崩溃，非源码错误） | 构建日志 |
 
 说明：Python 参考测试验证的是参考实现与方法论规则（SuperTrend 棘轮、状态机、SMC 结构/区域算法），不是 MQL5 二进制的实盘执行测试。
@@ -158,7 +158,7 @@ M30/H1 样本仅 34/19 笔，不具统计显著性，且超出本项目确认的
 
 ---
 
-## 6. v1.10 期望值自适应风险模块与回测（已执行）
+## 6. v1.10 期望值自适应风险模块与回测（历史记录，规则已被 v1.11 修订）
 
 ### 6.1 需求确认（用户 m01610）
 
@@ -220,11 +220,82 @@ M30/H1 样本仅 34/19 笔，不具统计显著性，且超出本项目确认的
 
 ---
 
-## 7. 复现提示
+## 7. v1.11 最小样本（15 笔）与 E≤0 小仓试探修订（已执行）
+
+### 7.1 需求与设计决定（用户 m01797）
+
+用户要求：满 15 笔已平仓交易后才允许根据 `E[R]` 禁止新开仓或调整仓位；满样本后 `E≤0` 时允许小仓试探或模拟跟踪，以便重新积累样本；除大版本更新或用户提出要求外不推送 GitHub。
+
+本版选择**真实小仓试探**而不是纯模拟跟踪：试探仓按 `InpExpectancyProbeRiskPct`（默认 0.10% 净值）下单、每品种同时仅 1 笔，产生真实的已平仓样本，使 `E[R]` 可以继续更新并自动回到 scaled 模式；仅平仓管理不受影响。规则细节见 [RISK_IMPLEMENTATION.md §8](RISK_IMPLEMENTATION.md)。
+
+### 7.2 代码改动
+
+- `src/Inputs.mqh`：新增 `InpExpectancyMinSamples=15`、`InpExpectancyProbeRiskPct=0.10`（输入共 61 个）；更新 `InpUseExpectancySizing` 说明。
+- `src/ExpectancySizer.mqh`：`Init()` 增加 `minSamples` 参数；新增 `MinSamples()`、`ModeName()`（off/neutral/warming_up/scaled/probe/invalid）、`IsProbe()`；`EntryAllowed()` 在样本未满时放行、满样本后 `E≤0` 以 probe 放行；`RiskMultiplier()` 在未启用/未满样本时为 1.0、满样本 `E≤0` 时为 0、`E>0` 时为 `E`。
+- `src/Types.mqh` + `src/RiskManager.mqh`：`SizingSpec.allowMinLotOverRisk`；风险预算取整后低于最小手数时，仅在启用保底且通过后续手数/保证金检查时使用最小手数，否则仍返回 `below_min_lot`。
+- `src/SMC_Trend_EA.mq5`：版本号 `1.11`；`ValidateInputs()` 校验新参数；`OnInit()` 把最小样本传给 Sizer；`SyncExpectancy()` 日志增加 `mode` 与 `n/minSamples`；`TryEnter()` 实现 probe（每品种仅 1 笔；试探风险取 `min(InpRiskPercent, InpExpectancyProbeRiskPct)`；固定手数模式亦按试探百分比计算）、scaled/满样本时启用 `allowMinLotOverRisk` 防止目标风险过小导致最小手数拒单而再次卡死；`[RISK]` 日志增加 `targetRiskPct`、`actualRiskPct`、`mode`、`n/minSamples`。
+- `presets/USDJPY_M1.set`、`presets/USDJPY_M5.set`：加入两个新参数。
+- 文档：README、PARAMETERS、RISK_IMPLEMENTATION、本报告同步为 v1.11。
+
+### 7.3 编译与参考测试（已执行）
+
+- 编译：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/compile.ps1` → **0 errors, 0 warnings**；最新重编译产物 `dist/SMC_Trend_EA.ex5` = **140,092 bytes**。
+- `python tests/test_signal_reference.py` → **13 passed, 0 failed**。
+- `python tests/test_smc_reference.py` → **Ran 54 tests, OK**。
+- 说明：参考测试验证信号/SMC 参考实现；期望值 Sizer 与最小手数保底通过真实 MT5 编译与回测日志验证（未新增 Python 单测）。
+
+### 7.4 回测条件（最终采用 `r5_expectancy_v111b`）
+
+| 项目 | 值 |
+|---|---|
+| 品种 / 周期 | USDJPY / M1 |
+| 区间 | 2026.09.01 — 2026.12.20 |
+| 建模 | Model 1（1 分钟 OHLC，非真实 tick） |
+| 初始资金 | 1,000.00 USD |
+| 杠杆 | 请求 **1:1000**；MT5 报告显示沙盒经纪商 **1:500**（与用户实盘的差异未消除） |
+| 参数 | `-SetFile presets\USDJPY_M1.set`：默认参数（翻转模式、固定 150 points SL、RR 2.0、基础风险 0.5%、最小样本 15、试探风险 0.10%、35% 保证金上限、HTF/SMC 关闭） |
+| 数据量 / 耗时 | 113,563 根 M1 K 线、447,388 ticks；测试器内部 1.841s；历史质量 100% |
+| 结果目录 | `tmp/mq5build/runs/r5_expectancy_v111b/`（报告 `smc_tester_report.htm`、`20261228.log`；分析脚本 `tmp/mq5build/analyze_v111.py` 取最后一次 `initialized n=0/15` 之后为本轮） |
+
+### 7.5 回测结果（MT5 报告）
+
+| 指标 | 数值 |
+|---|---:|
+| 期末余额 | **899.23 USD** |
+| 总净盈利 | **-100.77 USD（-10.08%）** |
+| 最大净值回撤 | 105.66 USD（10.52%） |
+| 盈利因子 | 0.68 |
+| 预期收益（Expected Payoff） | -0.09 |
+| 恢复因子 / 夏普比率 | -0.95 / -5.00 |
+| 交易总数 | **1,151**（盈利 366 / 31.80%，亏损 785 / 68.20%） |
+| 最大单笔盈利 / 亏损 | 2.54 / -1.62 |
+| 平均盈利 / 平均亏损 | 0.58 / 0.34 |
+| 平均持仓时间 | 0:28:19 |
+| 运行时错误 | 日志 `[ERROR]` **0 条**；`[WARN]` **0 条** |
+
+### 7.6 日志证据与模式演化
+
+- 本轮日志统计：`[TRADE][OPEN]` 1,151 笔，`realized` 1,151 笔；按入场模式：probe **911** + scaled **225** + warming_up **14** + neutral **1** = 1,151；`[ENTRY] SKIP` 仅剩点差过滤 87 条，`below_min_lot` 与 `expectancy_non_positive` 均为 **0**。
+- 样本积累期：前 15 笔按基础风险 0.5% 成交（如首笔 SELL `lots=0.05 risk=4.69`，`n=0/15 mode=neutral`，日志为 `mode=warming_up` 时同样使用基础风险）。
+- 满 15 笔：`n=15 E=-0.0856R mode=probe` → 自动切换真实小仓试探，典型日志 `lots=0.01 riskMoney=0.94 actualRiskPct=0.094% targetRiskPct=0.100% mode=probe n=15/15`。
+- `n=23`：`E=+0.0360R mode=scaled`，目标风险 0.018%（0.5%×0.036）低于最小手数所需风险，保底后仍以最小手数 0.01 lot 成交（riskMoney 0.94，`actualRiskPct=0.094%`，远高于 target 0.018%）；`n=28 E=-0.0069R` 回到 probe；`n=37 E=+0.0461R` 再次 scaled；`n=93 E=-0.0013R` 回到 probe……全程模式切换 26 次（含初始状态）；结束时 `n=1151 E=-0.0885R mode=probe`。规则能持续开仓/积累样本，吸收态已消除。
+- 第一轮 `r5_expectancy_v111`（保底前）：`n=23 E=+0.036R` 进入 scaled 后目标风险 0.018%，因未启用最小手数保底出现 `below_min_lot` 拒单 **1,128 次**，`E` 停在 0.036R；增加“满样本 scaled 模式启用 `allowMinLotOverRisk`”后重跑得到最终 `r5_expectancy_v111b`。
+
+### 7.7 结论与未解决风险
+
+1. **规则按用户要求工作**：前 15 笔只积累样本；满样本后 `E≤0` 仅小仓试探（每品种 1 笔）、`E>0` 按 `E[R]` 缩放风险，样本可持续积累，不再出现 v1.10 的永久停止交易。
+2. **仍为负期望，不是盈利策略**：最终 -10.08%，亏损交易占 68.20%；相较无期望值模块基线 -32.88% 亏损收窄，但 v1.10 的 -0.16% 仅因只成交 1 笔，不能视为改进。绝不可据此认为可实盘获利。
+3. **最小手数保底会放大实际风险**：`E>0` 很小时目标风险百分比可能极低（如 0.018%），但 0.01 手的最小手数对应 0.094% 实际风险；本版为保持样本积累允许该偏差，日志已披露实际风险。
+4. **杠杆差异**：请求 1:1000，报告显示 1:500；用户实盘为 1:1000 原始点差，35% 保证金上限在该小仓位回测中未成为主要约束，仍需在真实同等条件（含真实点差/手续费）复核。
+5. 回测仍为 3.7 个月 Model 1（非真实 tick）、单次参数结果，不构成样本外验证。v1.11 仅完成文档与本地提交，未推送 GitHub（按用户要求）。
+
+---
+
+## 8. 复现提示
 
 - 编译：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/compile.ps1 -MaxAttempts 40`
 - 单元测试：`python tests/test_signal_reference.py`、`python tests/test_smc_reference.py`
-- 沙盒回测：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tester.ps1 -Symbol USDJPY -Period M1 -FromDate 2026.09.01 -ToDate 2026.12.20 -Model 1 -Deposit 1000 -Currency USD -Leverage 1000 -SandboxDir <工作区>/tmp/mq5build/tester_sandbox_jpy -ResultDir <工作区>/tmp/mq5build/runs/<name>`；加载预设可用 `-SetFile <*.set>`（经 `ExpertParameters=smc_run.set`，该路径尚未在成功回测中验证）。
+- 沙盒回测（已用 `-SetFile` 成功验证 v1.11）：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/run_tester.ps1 -Symbol USDJPY -Period M1 -FromDate 2026.09.01 -ToDate 2026.12.20 -Model 1 -Deposit 1000 -Currency USD -Leverage 1000 -SetFile presets\USDJPY_M1.set -SandboxDir <工作区>/tmp/mq5build/tester_sandbox_exp -ResultDir <工作区>/tmp/mq5build/runs/<name> -IgnoreUnreadableTerminal`
 - 沙盒只用于策略测试，不向经纪商发送实盘/模拟订单；运行前必须关闭所有真实 `terminal64.exe`。
 
 *本文档不构成投资建议。回测结果（无论盈亏）不代表未来表现；外汇与差价合约交易可能导致本金全部损失。*

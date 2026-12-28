@@ -138,6 +138,7 @@ struct SizingSpec
    int      maxPositions;   // per-symbol position cap (hedging accounts)
    double   maxMarginUsagePct; // <= 0 disables the EA-owned margin cap
    double   ownMarginUsed;  // current margin of EA-owned positions (account currency)
+   bool     allowMinLotOverRisk; // probe mode only: round up to broker min lot when risk budget is smaller
   };
 
 #endif // SMCTREND_TYPES_MQH

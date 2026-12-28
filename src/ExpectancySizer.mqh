@@ -27,6 +27,7 @@ private:
    bool              m_tester;
    string            m_file;
    int               m_count;
+   int               m_minSamples;
    double            m_sumR;
    ulong             m_tickets[];
    ulong             m_ids[];
@@ -210,6 +211,7 @@ public:
       m_tester = true;
       m_file = "";
       m_count = 0;
+      m_minSamples = 0;
       m_sumR = 0.0;
       ArrayResize(m_tickets, 0);
       ArrayResize(m_ids, 0);
@@ -217,7 +219,7 @@ public:
      }
 
    bool              Init(const string symbol, const long magic, const long login,
-                          const bool enabled, const bool tester, string &error)
+                          const bool enabled, const bool tester, const int minSamples, string &error)
      {
       Reset();
       error = "";
@@ -226,6 +228,7 @@ public:
       m_login = login;
       m_enabled = enabled;
       m_tester = tester;
+      m_minSamples = (minSamples < 0 ? 0 : minSamples);
       if(!enabled)
          return true;
 
@@ -389,6 +392,11 @@ public:
       return m_count;
      }
 
+   int               MinSamples() const
+     {
+      return m_minSamples;
+     }
+
    double            SumR() const
      {
       return m_sumR;
@@ -401,11 +409,37 @@ public:
       return m_sumR / (double)m_count;
      }
 
-   // Gate for new entries. Empty history is neutral; non-positive expectancy blocks entries.
+   // Risk-mode name for journal diagnostics.
+   // neutral: no closed trade yet; warming_up: fewer than MinSamples closed trades;
+   // scaled: enough samples and E>0; probe: enough samples and E<=0 (small size only).
+   string            ModeName() const
+     {
+      if(!m_enabled)
+         return "off";
+      if(m_count <= 0)
+         return "neutral";
+      if(m_count < m_minSamples)
+         return "warming_up";
+      double e = ExpectancyR();
+      if(!MathIsValidNumber(e))
+         return "invalid";
+      if(e <= 0.0)
+         return "probe";
+      return "scaled";
+     }
+
+   bool              IsProbe() const
+     {
+      return (ModeName() == "probe");
+     }
+
+   // Gate for new entries. Empty history or fewer than MinSamples closed trades is neutral.
+   // With enough samples: E>0 scales normally, E<=0 is still allowed as a small probe.
+   // Only an invalid expectancy value blocks entries outright.
    bool              EntryAllowed(string &reason) const
      {
       reason = "";
-      if(!m_enabled || m_count <= 0)
+      if(!m_enabled || m_count <= 0 || m_count < m_minSamples)
          return true;
       double e = ExpectancyR();
       if(!MathIsValidNumber(e))
@@ -413,18 +447,14 @@ public:
          reason = "expectancy_invalid";
          return false;
         }
-      if(e <= 0.0)
-        {
-         reason = StringFormat("expectancy_non_positive E=%.4fR n=%d", e, m_count);
-         return false;
-        }
       return true;
      }
 
-   // Risk multiplier: 1.0 before any closed trade, 0 when E<=0, otherwise E (in R).
+   // Risk multiplier: 1.0 while neutral/warming up, 0 in probe mode (E<=0 with
+   // enough samples), otherwise E (in R). Probe entries use the probe risk % instead.
    double            RiskMultiplier() const
      {
-      if(!m_enabled || m_count <= 0)
+      if(!m_enabled || m_count <= 0 || m_count < m_minSamples)
          return 1.0;
       double e = ExpectancyR();
       if(!MathIsValidNumber(e) || e <= 0.0)

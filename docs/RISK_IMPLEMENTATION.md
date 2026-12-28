@@ -245,25 +245,48 @@ riskMoney  = 28.81 × 1.73 = 49.8413 USD
 
 ---
 
-## 8. v1.10 补充：期望值自适应风险与 35% 保证金占用上限
+## 8. v1.11 期望值自适应规则与 35% 保证金占用上限
 
-### 8.1 新增输入
+> v1.10 的“无最小样本 + `E≤0` 永久禁止新开仓”会形成吸收态（首笔亏损后永久停止交易），已在本版废弃；以下为当前实现。
 
-- `InpUseExpectancySizing`（默认 `true`）：开启实时期望值自适应与开仓闸门。
+### 8.1 输入参数
+
+- `InpUseExpectancySizing`（默认 `true`）：开启期望值自适应与开仓闸门。
+- `InpExpectancyMinSamples`（默认 `15`，范围 0–100000）：最小已平仓样本数；`0` 表示无最小样本（仅测试/研究用）。
+- `InpExpectancyProbeRiskPct`（默认 `0.10`，范围 `(0,100]`）：满样本且 `E≤0` 时小仓试探的风险百分比。
 - `InpMaxMarginUsagePct`（默认 `35.0`，`0` 关闭）：本 EA（本 Magic、全部品种）持仓保证金 + 拟开仓保证金 ≤ 净值 × 该百分比。
 
-### 8.2 期望值 `E[R]` 与风险缩放（`src/ExpectancySizer.mqh`）
+### 8.2 规则（`src/ExpectancySizer.mqh`）
 
-- 每个开仓头寸记录 `ticket`、`POSITION_IDENTIFIER` 和开仓时的计划止损风险金额 `riskMoney`（由 `CRiskManager::ComputeLots` 计算）。持仓关闭后 `Sync()` 用 `HistorySelectByPosition(id)` 汇总 `DEAL_PROFIT + DEAL_SWAP + DEAL_COMMISSION + DEAL_FEE` 得净盈亏 `net`，计算 `R = net / riskMoney`。
-- `E[R] = sum(R) / count`，统计**全部**已平仓交易，没有滚动窗口、没有最小样本限制。
-- 无历史（`count=0`）：风险乘数 1.0，允许开仓。
-- `E ≤ 0`：`EntryAllowed()` 返回 false，`TryEnter` 记录 `SKIP ...: expectancy_non_positive` 并直接返回；不改变已有持仓的 SL/TP、不阻塞平仓、反向平仓与日亏损强平。
-- `E > 0`：百分比风险模式下 `appliedRiskPct = InpRiskPercent × E`（上限保护 100%，再从 35% 保证金约束）；固定手数模式不放大手数，但同样受 `E ≤ 0` 闸门约束。
+- 每个开仓头寸记录 `ticket`、`POSITION_IDENTIFIER` 与开仓时的计划止损风险金额 `riskMoney`（由 `CRiskManager::ComputeLots` 按实际最终手数与价格距离计算）。持仓关闭后 `Sync()` 用 `HistorySelectByPosition(id)` 汇总 `DEAL_PROFIT + DEAL_SWAP + DEAL_COMMISSION + DEAL_FEE` 得净盈亏 `net`，计算 `R = net / riskMoney`。
+- `E[R] = sum(R) / count`，统计本 EA 全部已平仓交易，没有滚动窗口；`Sync()` 在开仓前先处理上一笔新闭合交易，使下一笔开仓使用最新的 `E[R]` 与样本数。
+- 模式与行为：
+
+| 模式 | 条件 | 新开仓行为 | 百分比风险 | 固定手数风险 |
+|---|---|---|---|---|
+| `neutral` | `count == 0`（或关闭开关） | 允许 | 基础 1.0 倍 | 正常固定手数 |
+| `warming_up` | `0 < count < MinSamples` | 允许 | 基础 1.0 倍（仅积累样本） | 正常固定手数 |
+| `scaled` | `count ≥ MinSamples` 且 `E > 0` | 允许 | `InpRiskPercent × E[R]`（上限保护 100%） | 不放大 |
+| `probe` | `count ≥ MinSamples` 且 `E ≤ 0`（非有限值除外） | 禁止正常开仓；每品种仅允许 1 笔小仓试探 | `min(InpRiskPercent, InpExpectancyProbeRiskPct)` | 按 `InpExpectancyProbeRiskPct` 的百分比模式计算试探手数 |
+
+- `EntryAllowed()`：未启用、`count <= 0`、或 `count < MinSamples` 返回 true；满样本后返回 true 以进入试算（`E≤0` 时为 probe，`RiskMultiplier()==0`）；只有启用且满样本但 `E` 非有限值等异常才阻断。`RiskMultiplier()`：未启用或未满样本返回 1.0；满样本 `E≤0` 返回 0；`E>0` 返回 `E`。
+- 试探仓限制在 `SMC_Trend_EA.mq5::TryEnter` 中执行：`probeMode = InpUseExpectancySizing && g_sizer.IsProbe()`；若本品种自有持仓数 `ownCount >= 1` 则记录 `SKIP ...: probe mode allows one position only` 并返回。试探仓仍是真实持仓，受止损/止盈/反向信号平仓管理，平仓后作为新样本更新 `E[R]`；当 `E` 回到正值时自动切回 `scaled`，样本不断积累，不再存在“永久停止交易”的吸收态。
 - 实时模式下 `count/sumR` 写入公共目录 `Common\Files\SMCTrend\expectancy_<login>_<symbol>_<magic>.dat`；策略测试器/优化模式不读不写文件，每次启动从 `count=0` 开始。实时启动时 `AdoptExistingPositions()` 会接管本 EA 已开且带有效止损的持仓（用当前 SL 反推风险金额）；读取状态文件失败则 `OnInit` 失败，避免在未知统计状态下交易。
-- 已知规则缺陷：无最小样本 + `E≤0` 禁止新开仓形成吸收态。首次亏损后 `E<0` 且永远不会再开新仓，`E` 不会再变化；实盘持久化后重启仍被阻断。是否增加最小样本/滚动窗口/复位或试探机制需用户确认，v1.10 未擅自改变该规则。
 
-### 8.3 35% 保证金占用上限（`RiskManager.mqh`、`TradeExecutor.mqh`）
+### 8.3 最小手数保底（`allowMinLotOverRisk`，`src/RiskManager.mqh`）
+
+- 百分比模式按风险预算 `equity × riskPct / 100` 与止损距离计算原始手数，再向手数步长取整。若取整后低于最小手数：未启用保底时返回 `below_min_lot`；`spec.allowMinLotOverRisk=true` 时强制使用最小手数（`candidateSteps = minSteps`），随后仍执行最大持仓数、总手数上限、35% 保证金上限与可用保证金检查，任一不满足即拒单。
+- 启用条件：① probe 试探仓（保证小仓试探能落地并积累样本）；② `InpUseExpectancySizing` 开启、已满最小样本且非 probe（即 `scaled` 阶段）的百分比模式。后者修复 v1.11 第一轮回测暴露的新吸收态：`E=+0.036R` 时目标风险 0.018% 低于最小手数所需风险，因 `below_min_lot` 连续拒单 1,128 次，`E` 无法随新样本变化。样本积累期（`warming_up`）不启用保底，仍按基础风险正常取整。
+- 保底只影响手数取整下限，不绕过任何风险/持有限制；实际风险金额由最终成交手数重新计算并计入 `riskMoney`，因此 `E>0` 但很小时 `actualRiskPct` 可能高于 `targetRiskPct`（例如目标 0.018%、最小手数实际约 0.094%），日志与报告以实际值为准。
+
+### 8.4 35% 保证金占用上限（`RiskManager.mqh`、`TradeExecutor.mqh`）
 
 - `CTradeExecutor::SumMarginAll(magic, error)` 遍历本 EA 持仓，对每个持仓调用 `OrderCalcMargin(方向, symbol, volume, POSITION_PRICE_CURRENT, margin)` 并汇总；任何一笔价格/保证金无效或调用失败都返回 `-1.0` 并让调用方跳过新开仓（保守处理）。
 - `SizingSpec.maxMarginUsagePct` 与 `ownMarginUsed` 传入 `CRiskManager::ComputeLots`。可用上限 `marginAllowance = equity × pct / 100 − ownMarginUsed`；循环中手数候选需同时满足 `margin ≤ freeMargin + 1e-9` 与 `margin ≤ marginAllowance + 1e-9`。若因上限导致连最小手数都无法满足，退化为 `insufficient_margin_cap` 拒绝。
 - 约束基于账户**净值**（含浮动盈亏）而非余额；新增持仓后的保证金按经纪商 `OrderCalcMargin` 实时估算，滑点/点差可能造成轻微偏差。
+
+### 8.5 验证与仍存风险
+
+- 规则已在 USDJPY M1、初始 1,000 USD 的 Model 1 回测中成交 1,151 笔（2026.09.01–2026.12.20），模式在 `warming_up/probe/scaled` 间切换 26 次，最终 `n=1151, E=-0.0885R, mode=probe`，证明不再进入吸收态；但期末 899.23 USD（-10.08%）、盈利因子 0.68，整体仍为负期望。
+- 回测请求杠杆 1:1000，沙盒报告显示经纪商上限 1:500；35% 保证金上限在该小仓位回测中未成为主要约束，真实 1:1000 原始点差账户仍需用实盘同等条件复核。
+- 若用户关闭最小样本（`InpExpectancyMinSamples=0`），会退回 v1.10 吸收态风险；默认 15 及试探机制为本版推荐配置。
