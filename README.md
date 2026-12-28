@@ -3,7 +3,7 @@
 > SMC Trend EA 是一个运行在 MetaTrader 5 上的自动交易程序（EA）：以 **SuperTrend 趋势方向 + EMA 趋势排列** 为主信号，可选叠加 **高时间框架（HTF）EMA**、**点差过滤** 与 **EA 原生 SMC 过滤**；按下单前风险预算计算手数，随单附带服务端止损/止盈，并在 SuperTrend 反向翻转（或可选 EMA 反向）时离场。
 
 - 规格基线：[docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md)（实现与验收的唯一基线）
-- 当前状态：**v1.0.0 源码已通过编译（0 errors / 0 warnings）与 67 项单元/参考测试；但策略尚未完成回测验证，为实验性预发布版本。** 已验证内容、旧默认基线的严重亏损与未完成项全部记录在 [docs/TEST_REPORT.md](docs/TEST_REPORT.md)；请先阅读该报告，不要直接用于真实资金。
+- 当前状态：**v1.0.0 源码已通过编译（0 errors / 0 warnings）与 67 项单元/参考测试；但策略尚未取得有效的 MT5 回测报告，为实验性预发布版本。** 独立的 Python 逐 tick 近似模拟显示：新默认（FLIP_ONLY + 固定 150 points）在 USDJPY M1 上约 -33%、M5 上约 -11%（2026.09–12 样本，非 MT5 正式回测，详见 [docs/TEST_REPORT.md §5](docs/TEST_REPORT.md)）。请先阅读该报告，不要直接用于真实资金。
 
 ---
 
@@ -153,7 +153,7 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 6. 观察"专家（Experts）"日志；CSV 日志写入公共目录 `Common\Files\SMCTrend`（可通过"文件 → 打开数据文件夹 → 公共文件"定位）。
 7. **不要**在已有其他 EA 的同一图表上追求"互不干扰"：本 EA 只管理本 Magic 的持仓，其他 EA 的订单不受影响；但若运行本 EA 的另一份副本，请给它设置**不同的 MagicNumber**。同一账户、同一品种只挂一张图表（锁会让多余实例成为只读观察者）。
 
-> 编译与测试状态以 [docs/TEST_REPORT.md](docs/TEST_REPORT.md) 为准：v1.0.0 编译通过、单元测试通过；**新默认参数的回测尚未完成，旧默认基线在 USDJPY M1 上亏损约 98.96%**。当前不宣称策略已通过回测或可用于实盘。
+> 编译与测试状态以 [docs/TEST_REPORT.md](docs/TEST_REPORT.md) 为准：v1.0.0 编译通过、单元测试通过；**新默认参数尚未取得有效的 MT5 回测报告；旧默认基线在 USDJPY M1 上亏损约 98.96%；离线近似模拟中新默认在 M1 上约 -32.97%、M5 上约 -11.10%**。当前不宣称策略已通过回测或可用于实盘。
 
 ---
 
@@ -161,7 +161,7 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 
 以下 8 条与规格书 §9 一致，属于**当前实现默认，可在后续调整**；任何与最初口头描述不一致之处，以这些假设与 [docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md) 为准。
 
-1. **v1.0.0 默认采用 `ENTRY_FLIP_ONLY`**：入场必须来自 SuperTrend 翻转 + EMA/可选过滤器满足，每次翻转只进一笔，同一趋势内不加仓。`InpMaxPositionsPerSymbol=3` 保留为上限参数；只有改选 `ENTRY_SETUP_EDGE` 时才会在整套过滤条件 `rawLong/rawShort` 出现新的 false→true 上升沿时趋势延续加仓，且受 3 笔上限约束。该默认调整是基于 TEST_REPORT 中旧默认的亏损证据，并非已回测验证的最优值。
+1. **v1.0.0 默认采用 `ENTRY_FLIP_ONLY`**：入场必须来自 SuperTrend 翻转 + EMA/可选过滤器满足，每次翻转只进一笔，同一趋势内不加仓。`InpMaxPositionsPerSymbol=3` 保留为上限参数；只有改选 `ENTRY_SETUP_EDGE` 时才会在整套过滤条件 `rawLong/rawShort` 出现新的 false→true 上升沿时趋势延续加仓，且受 3 笔上限约束。该默认调整是基于 TEST_REPORT 中旧默认的亏损证据，并非已回测验证的最优值；离线近似模拟（TEST_REPORT §5）显示该新默认在 M1/M5 上仍为负期望，不应视为稳健默认。
 2. **日亏损以"当日开始权益"为基线、账户级共享**：基线取服务器时间（`TimeCurrent()`）当日首次运行时的账户权益，同日重启从 `GlobalVariables` 读取同一基线、不清零；触发后默认**只禁止新开仓、不强平**（保留已有持仓的 SL/TP），可通过 `InpCloseOnDailyLoss=true` 切换为强平本 EA 全部持仓。其他 EA/手动交易的盈亏也会改变账户权益，因此会计入该基线计算。
 3. **"总仓位"`InpMaxTotalLots` 默认 0 表示不设额外总手数限制**，后续可调；只统计本 EA（本 Magic）的持仓，不含其他 EA。
 4. **HTF 过滤器采用双 EMA 趋势**（默认 H1 50/200，始终要求斜率）；只支持 `PERIOD_*` 标准周期，要求 HTF 严格大于图表周期。
