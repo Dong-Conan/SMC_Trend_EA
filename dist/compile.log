@@ -7,6 +7,7 @@ D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\
 D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\EmaTrend.mqh
 D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\SmcFilter.mqh
 D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\RiskManager.mqh
+D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\ExpectancySizer.mqh
 D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\DailyLossGuard.mqh
 D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\DeepSeek_works\SMC_Trend_EA\src\TradeExecutor.mqh
 D:\DeepSeek_works\SMC_Trend_EA\src\TradeExecutor.mqh : information: including D:\DeepSeek_works\tmp\mq5build\toolchain\MQL5\Include\Trade\Trade.mqh
@@ -54,4 +55,4 @@ D:\DeepSeek_works\SMC_Trend_EA\src\SMC_Trend_EA.mq5 : information: including D:\
  : information: generating code 95%
  : information: generating code 100%
  : information: code generated
-Result: 0 errors, 0 warnings, 1064 ms elapsed, cpu='X64 Regular'
+Result: 0 errors, 0 warnings, 1342 ms elapsed, cpu='X64 Regular'

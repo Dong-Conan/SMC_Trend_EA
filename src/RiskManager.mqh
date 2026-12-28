@@ -327,7 +327,9 @@ public:
    //--- remainingLotCapacity before calling.
    //--- Margin is checked with OrderCalcMargin(orderType, symbol, lots,
    //--- entryPrice, margin); lots are reduced by one step until the margin
-   //--- fits freeMargin or the result would fall below SYMBOL_VOLUME_MIN.
+   //--- fits freeMargin, fits the optional EA-owned margin cap
+   //--- (spec.ownMarginUsed + margin <= equity * spec.maxMarginUsagePct / 100),
+   //--- or the result would fall below SYMBOL_VOLUME_MIN.
    static bool ComputeLots(const string symbol, int direction, double entryPrice, double slDistance,
                            double equity, double freeMargin, double remainingLotCapacity,
                            const SizingSpec &spec, double &lots, double &riskMoney, string &reason)
@@ -374,6 +376,18 @@ public:
       if(!MathIsValidNumber(remainingLotCapacity))
         {
          reason = "invalid_lot_capacity";
+         return(false);
+        }
+      if(spec.maxMarginUsagePct < 0.0 || spec.maxMarginUsagePct > 100.0 ||
+         !MathIsValidNumber(spec.maxMarginUsagePct))
+        {
+         reason = "invalid_margin_cap";
+         return(false);
+        }
+      if(spec.maxMarginUsagePct > 0.0 &&
+         (spec.ownMarginUsed < 0.0 || !MathIsValidNumber(spec.ownMarginUsed)))
+        {
+         reason = "invalid_own_margin";
          return(false);
         }
 
@@ -497,8 +511,20 @@ public:
          return(false);
         }
 
+      //--- Optional cap on total margin used by EA-owned positions.
+      //--- marginAllowance < 0 means the cap is disabled.
+      double marginAllowance = -1.0;
+      if(spec.maxMarginUsagePct > 0.0)
+        {
+         double capMoney = equity * spec.maxMarginUsagePct / 100.0;
+         marginAllowance = capMoney - spec.ownMarginUsed;
+         if(marginAllowance < 0.0)
+            marginAllowance = 0.0;
+        }
+
       //--- Margin check: step down one volume step at a time.
       double finalLots = 0.0;
+      bool blockedByCap = false;
       while(candidateSteps >= minSteps)
         {
          double testLots = NormalizeDouble(candidateSteps * step, 8);
@@ -518,16 +544,23 @@ public:
             reason = "invalid_margin";
             return(false);
            }
-         if(margin <= freeMargin)
+         bool fitsFree = (margin <= freeMargin + 1e-9);
+         bool fitsCap = (marginAllowance < 0.0 || margin <= marginAllowance + 1e-9);
+         if(fitsFree && fitsCap)
            {
             finalLots = testLots;
             break;
            }
+         if(!fitsCap)
+            blockedByCap = true;
          candidateSteps -= 1.0;
         }
       if(!IsPositiveFinite(finalLots))
         {
-         reason = "insufficient_free_margin";
+         if(marginAllowance >= 0.0 && blockedByCap)
+            reason = "insufficient_margin_cap";
+         else
+            reason = "insufficient_free_margin";
          return(false);
         }
 

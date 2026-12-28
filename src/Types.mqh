@@ -136,6 +136,8 @@ struct SizingSpec
    double   fixedLots;
    double   maxTotalLots;   // <= 0 means no explicit volume cap
    int      maxPositions;   // per-symbol position cap (hedging accounts)
+   double   maxMarginUsagePct; // <= 0 disables the EA-owned margin cap
+   double   ownMarginUsed;  // current margin of EA-owned positions (account currency)
   };
 
 #endif // SMCTREND_TYPES_MQH

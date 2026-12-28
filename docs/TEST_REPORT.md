@@ -3,7 +3,7 @@
 - 报告日期：2026-12-28（Asia/Hong_Kong）
 - 工具链：MetaEditor / MetaTrader 5 build 6410（X64 Regular，64-bit），MetaEditor 输出 `Result: 0 errors, 0 warnings`
 - 目标平台：MetaTrader 5，Hedging 账户
-- **总体结论：源码已通过编译与静态/单元测试；v1.0.0 的保守默认参数尚未取得有效的 MT5 回测报告，且独立的 Python 逐 tick 近似模拟显示新默认在 USDJPY M1/M5 上仍为负收益。不可直接用于真实资金。**
+- **总体结论：源码已通过编译与静态/单元测试；v1.0.x 的保守默认在 USDJPY M1 上为明显负期望（无期望值模块时约 -32.88%，旧默认约 -98.96%）；v1.10 的期望值自适应模块虽把回测亏损限制在 -0.16%，但原因是首笔亏损后按规则永久停止开仓（仅 1 笔交易）。不可据此认为策略已盈利或可直接用于真实资金。**
 
 ---
 
@@ -158,7 +158,69 @@ M30/H1 样本仅 34/19 笔，不具统计显著性，且超出本项目确认的
 
 ---
 
-## 6. 复现提示
+## 6. v1.10 期望值自适应风险模块与回测（已执行）
+
+### 6.1 需求确认（用户 m01610）
+
+| 问题 | 用户决定 | 实现 |
+|---|---|---|
+| 账户杠杆 | 实际为 **1:1000 原始点差**账号；回测以此为条件 | 回测请求 `-Leverage 1000`；沙盒报告实际显示 1:500，见下 |
+| 期望值估计 | 以助理建议为准 | `E[R] = 全部已平仓交易的净 R 均值`，`R = 净盈亏（含手续费/隔夜利息）/ 开仓时计划止损风险金额` |
+| 观察窗口 / 最小样本 | **不设限制** | 使用全部已平仓交易，不设滚动窗口、不设最小笔数 |
+| 期望值 ≤ 0 | **禁止开新仓** | `g_sizer.EntryAllowed()` 为 false 时 `TryEnter` 直接跳过；平仓、止损止盈、反向持仓管理不受影响 |
+| 放大上限 | **保证金占用不超过 35%** | 新增 `InpMaxMarginUsagePct=35.0`；本 EA 全部持仓 `OrderCalcMargin` 之和 + 拟开仓保证金 ≤ 净值 × 35%，超过则按步长缩减手数，低于最小手数则拒单 |
+
+实现文件：新增 `src/ExpectancySizer.mqh`；修改 `src/Types.mqh`、`src/Inputs.mqh`、`src/RiskManager.mqh`、`src/TradeExecutor.mqh`、`src/SMC_Trend_EA.mq5`、`presets/USDJPY_M1.set`、`presets/USDJPY_M5.set`、README 与 PARAMETERS。版本号升为 `1.10`。
+
+### 6.2 编译
+
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools/compile.ps1`：**0 errors, 0 warnings**，`dist/SMC_Trend_EA.ex5` = **137,382 bytes**。
+
+### 6.3 回测条件
+
+| 项目 | 值 |
+|---|---|
+| 执行方式 | 隔离 Portable 沙盒 + Strategy Tester（`tools/run_tester.ps1`，沙盒 `tmp/mq5build/tester_sandbox_exp`） |
+| 品种 / 周期 | USDJPY / M1 |
+| 区间 | 2026.09.01 — 2026.12.20 |
+| 建模 | Model 1（1 分钟 OHLC，非真实 tick） |
+| 初始资金 | 1,000.00 USD |
+| 杠杆 | 请求 **1:1000**；报告显示 **1:500**（沙盒经纪商上限；与用户实盘 1:1000 的差异需在真实环境复核） |
+| 参数 | EA 默认参数（`FLIP_ONLY`、固定 150 points SL、RR 2.0、基础风险 0.5%、`InpUseExpectancySizing=true`、`InpMaxMarginUsagePct=35.0`），Magic 20261228，HTF/SMC 关闭 |
+| 数据量 / 耗时 | 113,563 根 M1 K 线、447,388 ticks；沙盒终端 10.61s，测试器内部 1.8s；历史质量 100% |
+| 产物 | `tmp/mq5build/runs/r4_expectancy_m1/smc_tester_report.htm`、`smc_tester_report.png`、`20261228.log` |
+
+### 6.4 结果（MT5 报告）
+
+| 指标 | 数值 |
+|---|---:|
+| 期末结余 | **998.42 USD** |
+| 总净盈利 | **-1.58 USD（-0.16%）** |
+| 最大净值回撤 | 1.58 USD（0.16%） |
+| 盈利因子 | 0.00（无盈利交易） |
+| 交易总数 | **1 笔**（0 盈 / 1 亏） |
+| 最大单笔亏损 | -1.40 USD（按成交明细净额 -1.58 含手续费） |
+| 平均持仓时间 | 0:10:00 |
+| 夏普 / 恢复因子 | -1.68 / -1.00 |
+| 运行时错误 | 0 条 `[ERROR]`；2 条 `[WARN]` 均为测试器公共目录 CSV 权限 `err=5022`（自动降级为 Experts 日志，不影响交易） |
+
+### 6.5 关键日志证据
+
+- `2026.09.01 05:29 [OPEN] dir=SELL lots=0.05 risk=4.69 sl=159.91900 tp=159.46900 slDist=0.15000 tpDist=0.30000 spread=1 ticket=2`；`[RISK] effectiveRiskPct=0.500% | E=0.0000R n=0 | ownMargin=0.00 cap=35.0% equity=1000.00`（无历史 → 中性 1.0 倍基础风险）。
+- `2026.09.01 05:39 [CLOSE] reason=SuperTrend bullish type=SELL closed=1`；`[EXPECTANCY] realized id=2 net=-1.58 risk=4.69 R=-0.3366 | n=1 E=-0.3366R`。
+- 同一时刻：`state n=1 sumR=-0.3366 E=-0.3366R | entries=blocked | multiplier=0.0000`；后续所有新信号输出 `[ENTRY] SKIP BUY: expectancy_non_positive E=-0.3366R n=1`，EA 不再开仓。测试结束时 `final balance 998.42 USD`。
+
+### 6.6 结论与重要风险（实盘前必须决定）
+
+1. **代码按用户确认的规则工作**：全历史 E[R] 均值、无窗口/最小样本、E≤0 禁止新开仓、E>0 按 E 缩放百分比风险、35% 保证金上限已接入并编译通过；保证金上限在本次回测中因手数很小未成为约束。
+2. **该规则存在“吸收态”**：无最小样本时，第一笔亏损就会让 E<0 并禁止所有新开仓；而不再开仓意味着 E 永远无法被更新/恢复。本次 3.7 个月回测即因此只成交 1 笔、期末 -0.16%，**不是策略转正，而是停止交易**。实盘开启 `InpUseExpectancySizing=true` 后，状态还会持久化到 `Common\Files\SMCTrend\expectancy_<login>_<symbol>_<magic>.dat`，重启也不会解除阻断，必须人工删除状态文件或修改规则。
+3. **修复建议（未擅自改动，需用户确认）**：至少引入“最小样本数（如 ≥20/30 笔）才允许按 E 调整或阻断”、基于滚动窗口的 E、以及“冻结后定时/手动复位”机制；如果希望禁止负期望同时保持可恢复性，可考虑冻结期间用模拟跟踪（paper）更新 E 或由用户明确设定试探仓规则。这些均会改变本次“已确认”的规则，因此当前版本未实现。
+4. **杠杆差异**：请求 1:1000，但沙盒报告显示 1:500；用户实盘为 1:1000，实际保证金占用会更低，需在真实 1:1000 环境重新验证（本次 35% 上限未被触发）。
+5. 本次仍为 Model 1（非真实 tick）的 3.7 个月样本，且只成交 1 笔，**不构成策略有效或盈利验证**。
+
+---
+
+## 7. 复现提示
 
 - 编译：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/compile.ps1 -MaxAttempts 40`
 - 单元测试：`python tests/test_signal_reference.py`、`python tests/test_smc_reference.py`

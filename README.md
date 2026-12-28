@@ -3,7 +3,7 @@
 > SMC Trend EA 是一个运行在 MetaTrader 5 上的自动交易程序（EA）：以 **SuperTrend 趋势方向 + EMA 趋势排列** 为主信号，可选叠加 **高时间框架（HTF）EMA**、**点差过滤** 与 **EA 原生 SMC 过滤**；按下单前风险预算计算手数，随单附带服务端止损/止盈，并在 SuperTrend 反向翻转（或可选 EMA 反向）时离场。
 
 - 规格基线：[docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md)（实现与验收的唯一基线）
-- 当前状态：**v1.0.0 源码已通过编译（0 errors / 0 warnings）与 67 项单元/参考测试；但策略尚未取得有效的 MT5 回测报告，为实验性预发布版本。** 独立的 Python 逐 tick 近似模拟显示：新默认（FLIP_ONLY + 固定 150 points）在 USDJPY M1 上约 -33%、M5 上约 -11%（2026.09–12 样本，非 MT5 正式回测，详见 [docs/TEST_REPORT.md §5](docs/TEST_REPORT.md)）。请先阅读该报告，不要直接用于真实资金。
+- 当前状态：**v1.10 已通过编译（0 errors / 0 warnings，137,382 bytes），并新增“期望值自适应风险 + 35% 保证金占用上限”模块。** USDJPY M1 回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD，请求杠杆 1:1000、报告按沙盒经纪商显示 1:500）**仅成交 1 笔**，期末 998.42 USD（-0.16%）：首笔亏损后 `E[R] = -0.3366R`，按“无窗口/无最小样本 + E≤0 禁止新开仓”的规则永久停止交易。这不是盈利验证，且暴露了规则的“吸收态”问题；实盘前请先阅读 [docs/TEST_REPORT.md §6](docs/TEST_REPORT.md) 并决定是否调整规则。不要直接用于真实资金。
 
 ---
 
@@ -15,7 +15,7 @@
 | 首版默认图表 | USDJPY M1、USDJPY M5（指标参数不针对单一品种硬编码；M1/M5 通过预设文件与独立回测验证） |
 | 决策时点 | 仅使用**已收盘 K 线**（当前图表周期 shift 1 及更早）；每个新收盘 K 线只评估一次，形成中的 K 线不参与信号与下单 |
 | 持仓隔离 | 只管理本 EA、同一 `InpMagicNumber` 的持仓；不干预同账户其他 EA 或手动订单 |
-| 风险模型 | 固定手数或净值百分比风险；默认翻转模式每轮趋势 1 笔（上限参数 3 笔，仅 EDGE 模式可加仓）；默认不设额外总手数上限；日亏损熔断；无马丁、无网格、无加倍 |
+| 风险模型 | 固定手数或净值百分比风险；**期望值自适应（默认开启）**：`E[R]`=全部已平仓交易的净 R 均值（无窗口、无最小样本），`E≤0` 禁止新开仓，`E>0` 时风险%=基础风险% × `E[R]`，本 EA 保证金占用不超过净值 35%；默认翻转模式每轮趋势 1 笔（上限参数 3 笔，仅 EDGE 模式可加仓）；日亏损熔断；无马丁、无网格、无加倍 |
 | 依赖 | 仅使用 MT5 内置标准库 `<Trade\Trade.mqh>`；不读取 SMC Analytics MT5 或任何第三方指标的对象/文件/代码 |
 
 ---
@@ -54,7 +54,7 @@
 | 持仓隔离与日志 | 平仓/统计仅针对 `POSITION_MAGIC == InpMagicNumber`；Experts 日志 + 可选 CSV 日志（`Common\Files\SMCTrend`） | `InpMagicNumber=20261228`、`InpEnableJournal=true`、`InpVerboseLog=false` |
 | 执行保护 | 市价单随单附带绝对 SL/TP；可重试错误最多重试 `InpMaxRetries` 次；滑点上限 `InpSlippagePoints`；冷启动首个收盘 bar 只记录不交易 | `InpSlippagePoints=20`、`InpMaxRetries=3`、`InpCooldownSeconds=0` |
 
-全部 48 个输入参数的逐项说明见 [docs/PARAMETERS.md](docs/PARAMETERS.md)。
+全部 59 个输入参数的逐项说明见 [docs/PARAMETERS.md](docs/PARAMETERS.md)。
 
 ---
 
@@ -128,6 +128,8 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 | `InpSmcMode` | `SMC_MODE_OFF` | 原生 SMC 过滤模式（OFF / BASIC / STRICT） |
 | `InpRiskMode` | `RISK_MODE_PERCENT_EQUITY` | 手数模式（固定手数 / 净值百分比风险） |
 | `InpRiskPercent` / `InpFixedLots` | 0.5 / 0.10 | 每笔风险百分比 / 固定手数 |
+| `InpUseExpectancySizing` | true | 期望值自适应风险开关：`E≤0` 禁止新开仓；百分比模式下 `风险% = InpRiskPercent × E[R]` |
+| `InpMaxMarginUsagePct` | 35.0 | 本 EA 全部持仓的保证金占用上限（占净值 %）；0=关闭 |
 | `InpMaxTotalLots` | 0.0 | 本 EA 全账户总手数上限（0=不限） |
 | `InpMaxPositionsPerSymbol` | 3 | 每品种最大持仓笔数 |
 | `InpUseDailyLossLimit` / `InpDailyLossLimitPct` | true / 15.0 | 日亏损保护开关 / 限制百分比（相对日初权益） |
@@ -153,13 +155,13 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 6. 观察"专家（Experts）"日志；CSV 日志写入公共目录 `Common\Files\SMCTrend`（可通过"文件 → 打开数据文件夹 → 公共文件"定位）。
 7. **不要**在已有其他 EA 的同一图表上追求"互不干扰"：本 EA 只管理本 Magic 的持仓，其他 EA 的订单不受影响；但若运行本 EA 的另一份副本，请给它设置**不同的 MagicNumber**。同一账户、同一品种只挂一张图表（锁会让多余实例成为只读观察者）。
 
-> 编译与测试状态以 [docs/TEST_REPORT.md](docs/TEST_REPORT.md) 为准：v1.0.0 编译通过、单元测试通过；**新默认参数尚未取得有效的 MT5 回测报告；旧默认基线在 USDJPY M1 上亏损约 98.96%；离线近似模拟中新默认在 M1 上约 -32.97%、M5 上约 -11.10%**。当前不宣称策略已通过回测或可用于实盘。
+> 编译与测试状态以 [docs/TEST_REPORT.md](docs/TEST_REPORT.md) 为准：v1.10 编译通过（0 errors / 0 warnings）；参考测试见原记录。**新默认（FLIP_ONLY + 固定 150 points + 期望值自适应 + 35% 保证金上限）在 USDJPY M1 上仅成交 1 笔，期末 998.42 USD（-0.16%）；旧版基线分别出现过 -98.96%（EDGE + ATR）与 -32.88%（FLIP_ONLY + 固定点，无期望值模块）**。当前不宣称策略已通过回测或可用于实盘。
 
 ---
 
 ## 7. 设计假设（当前实现默认，可在后续调整）
 
-以下 8 条与规格书 §9 一致，属于**当前实现默认，可在后续调整**；任何与最初口头描述不一致之处，以这些假设与 [docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md) 为准。
+以下 9 条与规格书 §9 一致（第 9 条为 v1.10 新增），属于**当前实现默认，可在后续调整**；任何与最初口头描述不一致之处，以这些假设与 [docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md) 为准。
 
 1. **v1.0.0 默认采用 `ENTRY_FLIP_ONLY`**：入场必须来自 SuperTrend 翻转 + EMA/可选过滤器满足，每次翻转只进一笔，同一趋势内不加仓。`InpMaxPositionsPerSymbol=3` 保留为上限参数；只有改选 `ENTRY_SETUP_EDGE` 时才会在整套过滤条件 `rawLong/rawShort` 出现新的 false→true 上升沿时趋势延续加仓，且受 3 笔上限约束。该默认调整是基于 TEST_REPORT 中旧默认的亏损证据，并非已回测验证的最优值；离线近似模拟（TEST_REPORT §5）显示该新默认在 M1/M5 上仍为负期望，不应视为稳健默认。
 2. **日亏损以"当日开始权益"为基线、账户级共享**：基线取服务器时间（`TimeCurrent()`）当日首次运行时的账户权益，同日重启从 `GlobalVariables` 读取同一基线、不清零；触发后默认**只禁止新开仓、不强平**（保留已有持仓的 SL/TP），可通过 `InpCloseOnDailyLoss=true` 切换为强平本 EA 全部持仓。其他 EA/手动交易的盈亏也会改变账户权益，因此会计入该基线计算。
@@ -169,6 +171,7 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 6. **多图表锁按"账户 + 品种"，不是全账户单实例**：同品种重复图表只会有一个活跃交易者，不同品种可并行。在 `ENTRY_SETUP_EDGE` 下多品种共享日亏损基线和 Magic，但持仓上限按品种计。
 7. **Netting 账户**：每品种只有一个净持仓，加仓会合并净头寸；代码检测到 `ACCOUNT_MARGIN_MODE != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING` 时禁用加仓逻辑（仅首笔），避免超过每品种笔数上限而无法计数。
 8. **不承诺盈利**：任何实盘前必须完成编译、单元/静态测试与真实成本回测；若因环境阻塞未能完成验证，交付文档会如实写明"未验证"。
+9. **期望值自适应的规则与已知缺陷（v1.10）**：`E[R]` 取全部已平仓交易的净 R 均值，`R = 净盈亏（含手续费/隔夜利息）/ 开仓时计划止损风险金额`；不设观察窗口或最小样本数。无历史时按中性 `E=1` 倍基础风险；`E≤0` 时禁止**新开仓**（平仓、止损止盈不受影响）；`E>0` 时百分比风险模式的风险% = `InpRiskPercent × E[R]`，不做上限截断（由 35% 保证金上限约束实际手数）；固定手数模式不放大手数，但仍受 `E≤0` 开仓闸门约束。总保证金按本 EA 全部持仓的 `OrderCalcMargin` 之和计，须不超过净值的 `InpMaxMarginUsagePct`。**注意：无最小样本 + 负期望禁开仓会形成吸收态——首笔亏损后 E<0，EA 不再开新仓，E 也就永远无法恢复；实时状态还会持久化到 `Common\Files\SMCTrend\expectancy_<login>_<symbol>_<magic>.dat`，重启后继续阻断。** 该行为是按用户确认的规则实现，不是 bug；实盘前应决定是否增加最小样本、时间/手动复位或“试探仓”等解除机制。
 
 ---
 
@@ -207,7 +210,7 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 ```
 SMC_Trend_EA/
 ├─ src/        MQL5 源码：主 EA SMC_Trend_EA.mq5 与各模块头文件（.mqh）
-├─ presets/    USDJPY M1 / M5 参数预设（.set，v1.0.0 保守默认：翻转 + 固定 150 points 止损，未完成回测）
+├─ presets/    USDJPY M1 / M5 参数预设（.set，v1.10 默认：翻转 + 固定 150 points 止损 + 期望值自适应 + 35% 保证金上限）
 ├─ tests/      逻辑测试与参考实现
 ├─ tools/      构建/测试辅助工具
 ├─ docs/       规格、调研与用户文档

@@ -79,6 +79,7 @@ public:
    int               CountPositions(const string symbol, long magic, int typeFilter) const;
    bool              HasPosition(const string symbol, long magic, int typeFilter) const;
    double            SumVolumeAll(long magic, int typeFilter) const;
+   double            SumMarginAll(long magic, string &error) const;
    int               ClosePositions(const string symbol, long magic, int typeFilter, string &error);
    bool              OpenMarket(const string symbol, int direction, double lots, double slDistance, double tpDistance, string &error, ulong &ticket);
   };
@@ -185,6 +186,54 @@ double CTradeExecutor::SumVolumeAll(long magic, int typeFilter) const
       totalVolume += PositionGetDouble(POSITION_VOLUME);
      }
    return NormalizeDouble(totalVolume, 8);
+  }
+
+//+------------------------------------------------------------------+
+//| Sum margin currently used by all positions owned by magic.       |
+//| Returns -1.0 and sets error if any OrderCalcMargin call fails.   |
+//+------------------------------------------------------------------+
+double CTradeExecutor::SumMarginAll(long magic, string &error) const
+  {
+   error = "";
+   double totalMargin = 0.0;
+   int total = PositionsTotal();
+   for(int i = 0; i < total; i++)
+     {
+      ulong ticket = PositionGetTicket(i);
+      if(ticket == 0)
+         continue;
+      if(PositionGetInteger(POSITION_MAGIC) != magic)
+         continue;
+      string sym = PositionGetString(POSITION_SYMBOL);
+      long type = PositionGetInteger(POSITION_TYPE);
+      double volume = PositionGetDouble(POSITION_VOLUME);
+      double price = PositionGetDouble(POSITION_PRICE_CURRENT);
+      if(!MathIsValidNumber(price) || price <= 0.0)
+         price = PositionGetDouble(POSITION_PRICE_OPEN);
+      if(sym == "" || volume <= 0.0 || !MathIsValidNumber(volume) ||
+         !MathIsValidNumber(price) || price <= 0.0)
+        {
+         error = StringFormat("invalid position data ticket=%s symbol=%s volume=%.2f price=%.5f",
+                              IntegerToString((long)ticket), sym, volume, price);
+         return -1.0;
+        }
+      ENUM_ORDER_TYPE orderType = (type == POSITION_TYPE_BUY) ? ORDER_TYPE_BUY : ORDER_TYPE_SELL;
+      double margin = 0.0;
+      if(!OrderCalcMargin(orderType, sym, volume, price, margin) ||
+         !MathIsValidNumber(margin) || margin < 0.0)
+        {
+         error = StringFormat("OrderCalcMargin failed for margin summary ticket=%s symbol=%s",
+                              IntegerToString((long)ticket), sym);
+         return -1.0;
+        }
+      totalMargin += margin;
+     }
+   if(!MathIsValidNumber(totalMargin) || totalMargin < 0.0)
+     {
+      error = "invalid total own margin";
+      return -1.0;
+     }
+   return totalMargin;
   }
 
 //+------------------------------------------------------------------+

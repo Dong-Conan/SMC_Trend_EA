@@ -5,7 +5,7 @@
 //| For research / demo testing only. No profit guarantee.           |
 //+------------------------------------------------------------------+
 #property copyright "SMC Trend EA"
-#property version   "1.00"
+#property version   "1.10"
 #property description "SuperTrend + EMA trend EA with optional HTF EMA, native SMC filter, spread filter, risk sizing, position limits and daily loss guard."
 #property description "Attach to one chart per symbol/timeframe. Only positions with InpMagicNumber are managed."
 
@@ -15,6 +15,7 @@
 #include "EmaTrend.mqh"
 #include "SmcFilter.mqh"
 #include "RiskManager.mqh"
+#include "ExpectancySizer.mqh"
 #include "DailyLossGuard.mqh"
 #include "TradeExecutor.mqh"
 #include "InstanceLock.mqh"
@@ -28,6 +29,7 @@ CDailyLossGuard g_daily;
 CTradeExecutor  g_exec;
 CInstanceLock   g_lock;
 CJournal        g_log;
+CExpectancySizer g_sizer;
 
 //--- Runtime state owned by the lead/main integration
 bool     g_isHedging         = true;
@@ -180,6 +182,8 @@ bool ValidateInputs(string &reason)
      { reason = "InpFixedLots must be > 0 when risk mode is fixed lot"; return false; }
    if(InpRiskMode == RISK_MODE_PERCENT_EQUITY && (InpRiskPercent <= 0.0 || InpRiskPercent > 100.0))
      { reason = "InpRiskPercent must be in (0, 100]"; return false; }
+   if(!MathIsValidNumber(InpMaxMarginUsagePct) || InpMaxMarginUsagePct < 0.0 || InpMaxMarginUsagePct > 100.0)
+     { reason = "InpMaxMarginUsagePct must be in [0, 100] (0 = off)"; return false; }
    if(InpMaxTotalLots < 0.0)
      { reason = "InpMaxTotalLots must be >= 0 (0 = unlimited)"; return false; }
    if(InpMaxPositionsPerSymbol < 1 || InpMaxPositionsPerSymbol > 100)
@@ -238,6 +242,8 @@ SizingSpec MakeSizingSpec()
    s.fixedLots     = InpFixedLots;
    s.maxTotalLots  = InpMaxTotalLots;
    s.maxPositions  = InpMaxPositionsPerSymbol;
+   s.maxMarginUsagePct = InpMaxMarginUsagePct;
+   s.ownMarginUsed = 0.0;
    return s;
   }
 
@@ -343,6 +349,37 @@ void ManageExits(const STResult &st, const EmaTrendState &ema)
   }
 
 //+------------------------------------------------------------------+
+//| Realize R multiples of closed EA positions and refresh statistics.|
+//+------------------------------------------------------------------+
+void SyncExpectancy()
+  {
+   if(!g_sizer.Enabled())
+      return;
+   double closedRs[], closedNets[], closedRisks[];
+   ulong closedIds[];
+   string syncErr = "";
+   int closed = g_sizer.Sync(closedRs, closedNets, closedRisks, closedIds, syncErr);
+   for(int i = 0; i < closed; i++)
+      g_log.Trade("EXPECTANCY", StringFormat("realized id=%s net=%.2f risk=%.2f R=%.4f | n=%d E=%.4fR",
+                                             IntegerToString((long)closedIds[i]), closedNets[i],
+                                             closedRisks[i], closedRs[i],
+                                             g_sizer.Count(), g_sizer.ExpectancyR()));
+   if(closed > 0)
+     {
+      string gate = "";
+      bool allowed = g_sizer.EntryAllowed(gate);
+      g_log.Info("EXPECTANCY", StringFormat("state n=%d sumR=%.4f E=%.4fR | entries=%s | multiplier=%.4f",
+                                            g_sizer.Count(), g_sizer.SumR(), g_sizer.ExpectancyR(),
+                                            (allowed ? "allowed" : "blocked"),
+                                            g_sizer.RiskMultiplier()));
+      if(!allowed)
+         g_log.Info("EXPECTANCY", StringFormat("new entries blocked: %s", gate));
+     }
+   if(syncErr != "")
+      g_log.Warn("EXPECTANCY", syncErr);
+  }
+
+//+------------------------------------------------------------------+
 //| Try to open one entry in the given direction.                    |
 //+------------------------------------------------------------------+
 void TryEnter(const int direction, const bool allowed, const bool trigger, const double atr,
@@ -360,6 +397,12 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
    if(dailyBlocked)
      {
       g_log.Info("ENTRY", StringFormat("SKIP %s: daily loss guard active", sdir));
+      return;
+     }
+   string gateReason = "";
+   if(!g_sizer.EntryAllowed(gateReason))
+     {
+      g_log.Info("ENTRY", StringFormat("SKIP %s: %s", sdir, gateReason));
       return;
      }
    if(InpCooldownSeconds > 0 && g_lastEntryServerTime > 0 &&
@@ -450,6 +493,32 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
    double freeMargin = AccountInfoDouble(ACCOUNT_MARGIN_FREE);
    SizingSpec sizing;
    sizing = MakeSizingSpec();
+   double appliedRiskPct = 0.0;
+   if(InpUseExpectancySizing && InpRiskMode == RISK_MODE_PERCENT_EQUITY)
+     {
+      double multiplier = g_sizer.RiskMultiplier();
+      appliedRiskPct = InpRiskPercent * multiplier;
+      if(!MathIsValidNumber(appliedRiskPct) || appliedRiskPct <= 0.0)
+        {
+         g_log.Info("ENTRY", StringFormat("SKIP %s: effective expectancy risk %.6f%% is not positive", sdir, appliedRiskPct));
+         return;
+        }
+      // Safety clamp; in practice the margin cap below is the binding constraint.
+      if(appliedRiskPct > 100.0)
+         appliedRiskPct = 100.0;
+      sizing.riskPercent = appliedRiskPct;
+     }
+   if(InpMaxMarginUsagePct > 0.0)
+     {
+      string marginErr = "";
+      double ownMargin = g_exec.SumMarginAll(InpMagicNumber, marginErr);
+      if(ownMargin < 0.0)
+        {
+         g_log.Warn("ENTRY", StringFormat("SKIP %s: cannot compute EA margin usage: %s", sdir, marginErr));
+         return;
+        }
+      sizing.ownMarginUsed = ownMargin;
+     }
    double lots = 0.0, riskMoney = 0.0;
    if(!CRiskManager::ComputeLots(_Symbol, direction, entryPrice, slDist, equity, freeMargin, remainingCap,
                                  sizing, lots, riskMoney, reason))
@@ -485,6 +554,20 @@ void TryEnter(const int direction, const bool allowed, const bool trigger, const
    g_log.Trade("OPEN", StringFormat("dir=%s lots=%.2f risk=%.2f sl=%.5f tp=%.5f slDist=%.5f tpDist=%.5f spread=%d ticket=%s",
                                     sdir, lots, riskMoney, sl, tp, slDist, tpDist, spreadNow,
                                     IntegerToString((long)ticket)));
+   if(InpUseExpectancySizing)
+     {
+      string trackErr = "";
+      bool tracked = g_sizer.RegisterNewPosition(riskMoney, trackErr);
+      if(!tracked)
+         g_log.Warn("EXPECTANCY", StringFormat("position ticket=%s opened but not tracked: %s",
+                                               IntegerToString((long)ticket), trackErr));
+      else if(trackErr != "")
+         g_log.Warn("EXPECTANCY", trackErr);
+     }
+   g_log.Info("RISK", StringFormat("entry %s lots=%.2f riskMoney=%.2f effectiveRiskPct=%.3f%% | E=%.4fR n=%d | ownMargin=%.2f cap=%.1f%% equity=%.2f",
+                                   sdir, lots, riskMoney, appliedRiskPct,
+                                   g_sizer.ExpectancyR(), g_sizer.Count(),
+                                   sizing.ownMarginUsed, InpMaxMarginUsagePct, equity));
   }
 
 //+------------------------------------------------------------------+
@@ -635,6 +718,8 @@ void EvaluateClosedBar(const datetime closedTime, const bool dailyBlocked)
 
    //--- 1) Exits first: reverse SuperTrend (and optional EMA trend) closes own opposite positions.
    ManageExits(st, ema);
+   //--- Realize just-closed positions before any reversal entry on this bar.
+   SyncExpectancy();
 
    //--- 2) Entries: only on this newly closed bar's trigger.
    if(!ev.firstObservation)
@@ -672,6 +757,7 @@ int OnInit()
    g_dailyBlockedPrev = false;
    g_lastClosedBar = 0;
    g_lastEntryServerTime = 0;
+   g_sizer.Reset();
 
    //--- Chart EMA handles.
    if(!g_emaChart.Init(_Symbol, _Period, InpEmaFastPeriod, InpEmaSlowPeriod))
@@ -702,6 +788,35 @@ int OnInit()
       return INIT_FAILED;
      }
 
+   //--- Expectancy-adaptive sizing state (file persistence in live only).
+   if(InpUseExpectancySizing)
+     {
+      bool tester = (MQLInfoInteger(MQL_TESTER) != 0 || MQLInfoInteger(MQL_OPTIMIZATION) != 0);
+      string sizerErr = "";
+      if(!g_sizer.Init(_Symbol, InpMagicNumber, login, true, tester, sizerErr))
+        {
+         g_log.Error("INIT", StringFormat("Expectancy sizer initialization failed: %s", sizerErr));
+         g_emaChart.Deinit();
+         g_emaHtf.Deinit();
+         return INIT_FAILED;
+        }
+      string adoptErr = "";
+      int adopted = g_sizer.AdoptExistingPositions(adoptErr);
+      if(adopted > 0)
+         g_log.Trade("EXPECTANCY", StringFormat("adopted %d existing position(s)", adopted));
+      if(adoptErr != "")
+         g_log.Warn("EXPECTANCY", adoptErr);
+      string gate = "";
+      bool allowed = g_sizer.EntryAllowed(gate);
+      g_log.Info("EXPECTANCY", StringFormat("initialized n=%d E=%.4fR entries=%s multiplier=%.4f file=%s",
+                                            g_sizer.Count(), g_sizer.ExpectancyR(),
+                                            (allowed ? "allowed" : "blocked"),
+                                            g_sizer.RiskMultiplier(),
+                                            (tester ? "(tester: in-memory only)" : g_sizer.FilePath())));
+      if(!allowed)
+         g_log.Info("EXPECTANCY", StringFormat("new entries blocked: %s", gate));
+     }
+
    //--- Daily loss guard.
    if(!g_daily.Init(login))
       g_log.Warn("INIT", "Daily loss guard Init returned false; guard may be unavailable");
@@ -725,7 +840,7 @@ int OnInit()
          g_log.Warn("INIT", StringFormat("EventSetTimer(1) failed err=%d; lock renewed on ticks only", GetLastError()));
      }
 
-   g_log.Info("INIT", StringFormat("SMC Trend EA v1.00 on %s %s | magic=%s | ST(%d,%.2f,%s) | EMA(%d,%d,bothSlopes=%s) | entry=%s | buy=%s sell=%s | EMAcrossExit=%s | HTF=%s | SMC=%s | spreadFilter=%s max=%d | risk=%s pct=%.2f fixed=%.2f maxLots=%.2f maxPos=%d | SL=%s %.2f/%.2f | TP=%s %.2f/%.3f/%.2f | dailyLoss=%s %.2f%% close=%s | hedge=%s | lock=%s(%ds)",
+   g_log.Info("INIT", StringFormat("SMC Trend EA v1.10 on %s %s | magic=%s | ST(%d,%.2f,%s) | EMA(%d,%d,bothSlopes=%s) | entry=%s | buy=%s sell=%s | EMAcrossExit=%s | HTF=%s | SMC=%s | spreadFilter=%s max=%d | risk=%s pct=%.2f fixed=%.2f maxLots=%.2f maxPos=%d | expSizing=%s maxMargin=%.1f%% | SL=%s %.2f/%.2f | TP=%s %.2f/%.3f/%.2f | dailyLoss=%s %.2f%% close=%s | hedge=%s | lock=%s(%ds)",
                                     _Symbol, EnumToString(_Period), IntegerToString(InpMagicNumber),
                                     InpStAtrPeriod, InpStMultiplier, EnumToString(InpStPriceSource),
                                     InpEmaFastPeriod, InpEmaSlowPeriod, OnOff(InpRequireBothSlopes),
@@ -735,6 +850,7 @@ int OnInit()
                                     EnumToString(InpSmcMode),
                                     OnOff(InpUseSpreadFilter), InpMaxSpreadPoints,
                                     EnumToString(InpRiskMode), InpRiskPercent, InpFixedLots, InpMaxTotalLots, InpMaxPositionsPerSymbol,
+                                    OnOff(InpUseExpectancySizing), InpMaxMarginUsagePct,
                                     EnumToString(InpSlMode), InpSlAtrMultiplier, InpSlFixedPoints,
                                     EnumToString(InpTpMode), InpTpRiskReward, InpTpAtrMultiplier, InpTpFixedPoints,
                                     OnOff(InpUseDailyLossLimit), InpDailyLossLimitPct, OnOff(InpCloseOnDailyLoss),
@@ -793,6 +909,8 @@ void OnTick()
       g_log.Info("LOCK", StringFormat("This chart instance is now the lock owner of %s", g_lock.Name()));
       g_observerLogged = false;
      }
+   //--- Realize any positions closed since the previous tick (SL/TP/manual).
+   SyncExpectancy();
 
    //--- 2) Daily loss guard: evaluated every tick, account-wide via shared GV.
    double equity = AccountInfoDouble(ACCOUNT_EQUITY);

@@ -1,6 +1,6 @@
 # 参数说明（Parameters Reference）
 
-本文逐项说明 `src/Inputs.mqh` 中的**全部 48 个输入参数**，分组与源码 `input group` 一致。默认值即当前源码默认值，也是 `presets/USDJPY_M1.set` 与 `presets/USDJPY_M5.set` 的取值。
+本文逐项说明 `src/Inputs.mqh` 中的**全部 59 个输入参数**，分组与源码 `input group` 一致。默认值即当前源码默认值，也是 `presets/USDJPY_M1.set` 与 `presets/USDJPY_M5.set` 的取值（v1.10 新增的期望值自适应参数见 §6）。
 
 - "约束"一列来自主 EA 的 `ValidateInputs()`：不满足时 `OnInit` 打印 `SMC Trend EA: invalid inputs: ...` 并拒绝启动。
 - 标记 **（当前实现默认，可在后续调整）** 的条目属于 `docs/STRATEGY_SPEC.md` §9 的设计假设，不是用户已确认的最终规则。
@@ -95,7 +95,9 @@
 | 参数 | 默认值 | 含义 | 约束 / 说明 |
 |---|---|---|---|
 | `InpRiskMode` | `RISK_MODE_PERCENT_EQUITY`（`1`） | 手数计算模式：`RISK_MODE_FIXED_LOT`=0 固定手数；`RISK_MODE_PERCENT_EQUITY`=1 按账户权益百分比风险 | 仅这两个枚举值 |
-| `InpRiskPercent` | `0.5` | 百分比模式下的**每笔入场**风险（账户权益的 %）；该笔在止损被触发时的计划亏损约等于 权益 × 0.5% | 实数，0 < 值 ≤ 100（百分比模式校验）；不包含点差、滑点、隔夜利息与手续费，实际亏损可能更大 |
+| `InpRiskPercent` | `0.5` | 百分比模式下的**基础每笔风险**（账户权益的 %）；启用期望值自适应时实际风险% = `InpRiskPercent × E[R]`（无历史时 E=1）；该笔在止损被触发时的计划亏损约等于 权益 × 实际风险% | 实数，0 < 值 ≤ 100（百分比模式校验）；不包含点差、滑点、隔夜利息与手续费，实际亏损可能更大 |
+| `InpUseExpectancySizing` | `true` | **v1.10 期望值自适应风险开关**。`E[R]` 取本 EA 全部已平仓交易的净 R 均值（`R = 平仓净盈亏含手续费/隔夜利息 ÷ 开仓时计划止损风险金额`），不设观察窗口/最小样本。无历史（n=0）按中性 1 倍；`E≤0` 时禁止新开仓（不阻止平仓/止损止盈）；`E>0` 时百分比模式风险% = 基础风险% × `E`，不放大固定手数。**已知吸收态：首笔亏损后 E<0 即永久停止开新仓，实盘状态写入 `Common\Files\SMCTrend\expectancy_<login>_<symbol>_<magic>.dat`，重启不恢复；需人工决定是否调整规则或删除状态文件复位** | 布尔；测试器中只在内存中统计，不读写文件 |
+| `InpMaxMarginUsagePct` | `35.0` | **v1.10 保证金占用上限**：本 EA（本 Magic、全部品种）已有持仓保证金 + 拟开仓保证金的 `OrderCalcMargin` 之和不得超过账户净值的该百分比；超过则按手数步长向下缩减，低于最小手数则拒绝新开仓 | 实数，`0`=关闭，`0 < 值 ≤ 100`；保证金占用以经纪商实时计算为准 |
 | `InpFixedLots` | `0.10` | 固定手数模式下的手数（每笔） | 实数，> 0（固定手数模式校验）；仍会按最小/最大手数、步长、保证金与总手数上限检查 |
 | `InpMaxTotalLots` | `0.0` | 本 EA 自有持仓（按 Magic，全部品种）合计最大手数；`0` = 不限制 | 实数，≥ 0。**（当前实现默认，可在后续调整）**：只统计本 EA 自己的持仓；非 0 时若剩余可加手数低于该品种最小手数则拒绝开仓，不会向上取整到最小手数 |
 | `InpMaxPositionsPerSymbol` | `3` | 同一品种上本 EA 自有持仓的最大数量（每个 tick 方向计 1 个持仓） | 整数，1–100；默认 3。达到上限后不再开新仓，已有持仓继续按 SL/TP/退出规则管理 |
@@ -191,6 +193,7 @@ max(
 - 高周期过滤开启：`InpHtfFastPeriod ≠ InpHtfSlowPeriod`，且都 ≥ 1，`InpHtfTimeframe > _Period`。
 - SMC 开启：`InpSmcSwingLookback ≥ 1`、`InpSmcInternalLookback ≥ 1`、`InpSmcRangeLookback ≥ 2`、`InpSmcZoneLookback ≥ 1`、`InpSmcRetestBars ≥ 1`、`InpSmcTriggerBars ≥ 1`、`InpSmcDisplacementAtr > 0`。
 - 百分比风险模式：`0 < InpRiskPercent ≤ 100`；固定手数模式：`InpFixedLots > 0`。
+- `InpMaxMarginUsagePct ∈ [0, 100]`（0=关闭；负值或 >100 启动失败）。
 - 日亏损启用：`0 < InpDailyLossLimitPct ≤ 100`。
 - SL 为 ATR 模式：`InpSlAtrMultiplier > 0`；固定点数模式：`InpSlFixedPoints > 0`。
 - TP 为 RR 模式：`InpTpRiskReward > 0`；ATR 模式：`InpTpAtrMultiplier > 0`；固定点数模式：`InpTpFixedPoints > 0`。

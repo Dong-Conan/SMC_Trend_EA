@@ -43,7 +43,9 @@ input double              InpSmcDisplacementAtr = 1.0;             // OB displac
 
 input group "=== 06 Risk and Position Limits ==="
 input ENUM_RISK_MODE      InpRiskMode           = RISK_MODE_PERCENT_EQUITY; // Lot sizing mode
-input double              InpRiskPercent        = 0.5;             // Risk per entry (% of account equity)
+input double              InpRiskPercent        = 0.5;             // Base risk per entry (% of equity; scaled by expectancy)
+input bool                InpUseExpectancySizing = true;           // Adaptive risk: risk% = base% x E[R]; E<=0 blocks entries
+input double              InpMaxMarginUsagePct  = 35.0;            // Max EA margin use (% of equity; 0 = off)
 input double              InpFixedLots          = 0.10;            // Fixed lots (used when risk mode = fixed)
 input double              InpMaxTotalLots        = 0.0;             // Max total lots owned by this EA (0 = unlimited)
 input int                 InpMaxPositionsPerSymbol = 3;            // Max own positions per symbol
