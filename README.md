@@ -4,6 +4,7 @@
 
 - 规格基线：[docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md)（实现与验收的唯一基线）
 - 当前状态：**v1.11 已通过编译（0 errors / 0 warnings，最新重编译 140,092 bytes）和第 3 轮 USDJPY M1 回测。v1.11 调整期望值自适应规则：前 15 笔已平仓交易只积累样本、不闸门不缩放；满 15 笔后 E>0 按 E[R] 缩放风险，E≤0 时禁止正常仓位但允许 1 笔小仓试探（默认 0.10% 净值、最低手数保底），以便样本继续积累并恢复。** 最新回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD，请求 1:1000、沙盒报告显示 1:500）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68：规则可连续运行、不再出现吸收态，但策略仍为负期望，不可据此认为已盈利或直接用于真实资金。
+- P0 前置研究（2026-12-29，只读、未改 EA）：退出 MFE/MAE 与 SuperTrend 反转后的 5/15/30/60/120 分钟/持有到 TP-SL 反事实事件研究表明，全局延迟平仓均不显著，唯一较弱候选是“弱盈利仓位（MFE≤0.5R）有条件多持有一段时间”，尚需 P1 离线验证；详见 [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md)。
 
 ---
 
@@ -204,6 +205,7 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 | [docs/PARAMETERS.md](docs/PARAMETERS.md) | 全部输入参数手册与 USDJPY M1/M5 起步建议 |
 | [docs/RISK_NOTES.md](docs/RISK_NOTES.md) | 风险、仓位、日亏损、执行与自营注意事项 |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | 编译、单元测试、USDJPY M1 基线回测结果、根因分析与未完成验证清单 |
+| [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md) | P0 前置研究：退出 MFE/MAE 与 SuperTrend 反转反事实分析（只读，未改交易逻辑） |
 
 ---
 
