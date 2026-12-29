@@ -39,6 +39,17 @@ enum ENUM_ENTRY_MODE
    ENTRY_SETUP_EDGE = 1   // On SuperTrend flip or full-setup re-alignment (allows add-ons up to cap)
   };
 
+//--- Phase 2.5 SuperTrend ablation arm (research switch; 0 = v1.11 baseline)
+enum ENUM_ABLATION_MODE
+  {
+   ABLATION_BASELINE              = 0,  // A: ST flip + EMA filter + ST reversal exit (v1.11 default)
+   ABLATION_ST_NO_ST_EXIT         = 1,  // B: ST flip + EMA filter, no ST exit
+   ABLATION_EMA_CROSS_ONLY        = 2,  // C: EMA20/50 cross only, no ST in decisions
+   ABLATION_EMA_CROSS_ST_FILTER   = 3,  // D: EMA20/50 cross + SuperTrend direction filter
+   ABLATION_ST_NO_EMA_NO_ST_EXIT  = 4,  // E: ST flip, no EMA filter, no ST exit
+   ABLATION_ST_NO_EMA_ST_EXIT     = 5   // F: ST flip, no EMA filter, ST exit on
+  };
+
 //--- Stop-loss mode
 enum ENUM_SL_MODE
   {

@@ -5,7 +5,7 @@
 //| For research / demo testing only. No profit guarantee.           |
 //+------------------------------------------------------------------+
 #property copyright "SMC Trend EA"
-#property version   "1.11"
+#property version   "1.12"
 #property description "SuperTrend + EMA trend EA with optional HTF EMA, native SMC filter, spread filter, risk sizing, position limits and daily loss guard."
 #property description "Attach to one chart per symbol/timeframe. Only positions with InpMagicNumber are managed."
 
@@ -83,6 +83,25 @@ string OnOff(const bool v)
   }
 
 //+------------------------------------------------------------------+
+//| P2.5 ablation arm helpers (trading behaviour only; no side effects) |
+//+------------------------------------------------------------------+
+bool IsStTriggerArm()
+  {
+   // A, B, E, F trade on SuperTrend flips; C/D trade on EMA20/50 crosses.
+   return (InpAblationMode == ABLATION_BASELINE ||
+           InpAblationMode == ABLATION_ST_NO_ST_EXIT ||
+           InpAblationMode == ABLATION_ST_NO_EMA_NO_ST_EXIT ||
+           InpAblationMode == ABLATION_ST_NO_EMA_ST_EXIT);
+  }
+
+bool StExitEnabled()
+  {
+   // Only A (v1.11 baseline) and F (ST flip without EMA filter) call the ST reversal exit.
+   return (InpAblationMode == ABLATION_BASELINE ||
+           InpAblationMode == ABLATION_ST_NO_EMA_ST_EXIT);
+  }
+
+//+------------------------------------------------------------------+
 //| Minimum closed-bar history required by the enabled components    |
 //+------------------------------------------------------------------+
 int MinimumSignalBars()
@@ -132,6 +151,8 @@ bool ValidateInputs(string &reason)
    //--- Entry / exits
    if(InpEntryMode != ENTRY_FLIP_ONLY && InpEntryMode != ENTRY_SETUP_EDGE)
      { reason = "InpEntryMode is not a supported value"; return false; }
+   if((int)InpAblationMode < (int)ABLATION_BASELINE || (int)InpAblationMode > (int)ABLATION_ST_NO_EMA_ST_EXIT)
+     { reason = "InpAblationMode must be in [0, 5]"; return false; }
    if(InpCooldownSeconds < 0)
      { reason = "InpCooldownSeconds must be >= 0"; return false; }
 
@@ -337,7 +358,7 @@ void CloseAllOwnPositions(const string reason)
 //+------------------------------------------------------------------+
 void ManageExits(const STResult &st, const EmaTrendState &ema)
   {
-   if(st.valid)
+   if(st.valid && StExitEnabled())
      {
       if(st.dir == SMCTREND_DIR_SELL)
          CloseOwnDirection(POSITION_TYPE_BUY, "SuperTrend bearish");
@@ -712,8 +733,14 @@ void EvaluateClosedBar(const datetime closedTime, const bool dailyBlocked)
    //--- Pure signal evaluation.
    SignalInputs si;
    si.st = st;
+   si.ablation = InpAblationMode;
+   si.emaValid = ema.valid;
    si.emaBullish = emaLong;
    si.emaBearish = emaShort;
+   si.emaFastNow = ema.fastNow;
+   si.emaFastPrev = ema.fastPrev;
+   si.emaSlowNow = ema.slowNow;
+   si.emaSlowPrev = ema.slowPrev;
    si.htfLongOK  = htfLong;
    si.htfShortOK = htfShort;
    si.smcLongOK  = smcLong;
@@ -722,41 +749,46 @@ void EvaluateClosedBar(const datetime closedTime, const bool dailyBlocked)
    SignalEvaluation ev;
    CSignalEngine::Evaluate(si, InpEntryMode, g_firstEvalDone, g_prevRawLong, g_prevRawShort, ev);
 
-   //--- Human-readable context (>= info: always; full detail: verbose).
-   if(InpVerboseLog)
+   //--- Human-readable context (>= info: always unless InpQuietBarLog; full detail: verbose).
+   if(!InpQuietBarLog)
      {
-      g_log.Info("SIGNAL", StringFormat("bar=%s ST=%s(prev=%s,flipUp=%s,flipDown=%s,line=%.5f,atr=%.5f) EMA=%s(f=%.5f/%.5f,s=%.5f/%.5f) HTF=%s SMC=%s(bias=%d,valid=%s) rawL=%s rawS=%s trigL=%s trigS=%s",
-                                        TimeToString(closedTime, TIME_DATE | TIME_MINUTES),
-                                        DirText(st.dir), DirText(st.prevDir),
-                                        (st.flipUp ? "1" : "0"), (st.flipDown ? "1" : "0"),
-                                        st.line, st.atr,
-                                        EmaText(ema), ema.fastNow, ema.fastPrev, ema.slowNow, ema.slowPrev,
-                                        (InpHtfMode == HTF_FILTER_OFF ? "off" : (htf.valid ? (htf.bullish ? "bull" : (htf.bearish ? "bear" : "transition")) : "not-ready")),
-                                        SmcText(smc, smcUsable), smc.bias, (smc.valid ? "1" : "0"),
-                                        (ev.rawLong ? "1" : "0"), (ev.rawShort ? "1" : "0"),
-                                        (ev.longTrigger ? "1" : "0"), (ev.shortTrigger ? "1" : "0")));
-     }
-   else
-     {
-      g_log.Info("SIGNAL", StringFormat("bar=%s ST=%s EMA=%s rawL=%s rawS=%s trigL=%s trigS=%s",
-                                        TimeToString(closedTime, TIME_DATE | TIME_MINUTES),
-                                        DirText(st.dir), EmaText(ema),
-                                        (ev.rawLong ? "1" : "0"), (ev.rawShort ? "1" : "0"),
-                                        (ev.longTrigger ? "1" : "0"), (ev.shortTrigger ? "1" : "0")));
-     }
+      if(InpVerboseLog)
+        {
+         g_log.Info("SIGNAL", StringFormat("bar=%s arm=%s ST=%s(prev=%s,flipUp=%s,flipDown=%s,line=%.5f,atr=%.5f) EMA=%s(f=%.5f/%.5f,s=%.5f/%.5f) HTF=%s SMC=%s(bias=%d,valid=%s) rawL=%s rawS=%s trigL=%s trigS=%s",
+                                           TimeToString(closedTime, TIME_DATE | TIME_MINUTES),
+                                           EnumToString(InpAblationMode),
+                                           DirText(st.dir), DirText(st.prevDir),
+                                           (st.flipUp ? "1" : "0"), (st.flipDown ? "1" : "0"),
+                                           st.line, st.atr,
+                                           EmaText(ema), ema.fastNow, ema.fastPrev, ema.slowNow, ema.slowPrev,
+                                           (InpHtfMode == HTF_FILTER_OFF ? "off" : (htf.valid ? (htf.bullish ? "bull" : (htf.bearish ? "bear" : "transition")) : "not-ready")),
+                                           SmcText(smc, smcUsable), smc.bias, (smc.valid ? "1" : "0"),
+                                           (ev.rawLong ? "1" : "0"), (ev.rawShort ? "1" : "0"),
+                                           (ev.longTrigger ? "1" : "0"), (ev.shortTrigger ? "1" : "0")));
+        }
+      else
+        {
+         g_log.Info("SIGNAL", StringFormat("bar=%s arm=%s ST=%s EMA=%s rawL=%s rawS=%s trigL=%s trigS=%s",
+                                           TimeToString(closedTime, TIME_DATE | TIME_MINUTES),
+                                           EnumToString(InpAblationMode),
+                                           DirText(st.dir), EmaText(ema),
+                                           (ev.rawLong ? "1" : "0"), (ev.rawShort ? "1" : "0"),
+                                           (ev.longTrigger ? "1" : "0"), (ev.shortTrigger ? "1" : "0")));
+        }
 
-   if(ev.firstObservation)
-     {
-      g_log.Info("SIGNAL", "First closed-bar observation after attach: state initialised, no entry on this bar");
-     }
-   else
-     {
-      if(st.flipUp && !ev.longTrigger)
-         g_log.Info("SIGNAL", StringFormat("SuperTrend flip UP not traded: %s",
-                                           (ev.longBlockReason == "" ? "long disabled by input" : ev.longBlockReason)));
-      if(st.flipDown && !ev.shortTrigger)
-         g_log.Info("SIGNAL", StringFormat("SuperTrend flip DOWN not traded: %s",
-                                           (ev.shortBlockReason == "" ? "short disabled by input" : ev.shortBlockReason)));
+      if(ev.firstObservation)
+        {
+         g_log.Info("SIGNAL", "First closed-bar observation after attach: state initialised, no entry on this bar");
+        }
+      else if(IsStTriggerArm())
+        {
+         if(st.flipUp && !ev.longTrigger)
+            g_log.Info("SIGNAL", StringFormat("SuperTrend flip UP not traded: %s",
+                                              (ev.longBlockReason == "" ? "long disabled by input" : ev.longBlockReason)));
+         if(st.flipDown && !ev.shortTrigger)
+            g_log.Info("SIGNAL", StringFormat("SuperTrend flip DOWN not traded: %s",
+                                              (ev.shortBlockReason == "" ? "short disabled by input" : ev.shortBlockReason)));
+        }
      }
 
    //--- 1) Exits first: reverse SuperTrend (and optional EMA trend) closes own opposite positions.
@@ -885,7 +917,7 @@ int OnInit()
          g_log.Warn("INIT", StringFormat("EventSetTimer(1) failed err=%d; lock renewed on ticks only", GetLastError()));
      }
 
-   g_log.Info("INIT", StringFormat("SMC Trend EA v1.11 on %s %s | magic=%s | ST(%d,%.2f,%s) | EMA(%d,%d,bothSlopes=%s) | entry=%s | buy=%s sell=%s | EMAcrossExit=%s | HTF=%s | SMC=%s | spreadFilter=%s max=%d | risk=%s pct=%.2f fixed=%.2f maxLots=%.2f maxPos=%d | expSizing=%s minSamples=%d probePct=%.2f%% maxMargin=%.1f%% | SL=%s %.2f/%.2f | TP=%s %.2f/%.3f/%.2f | dailyLoss=%s %.2f%% close=%s | hedge=%s | lock=%s(%ds)",
+   g_log.Info("INIT", StringFormat("SMC Trend EA v1.12 on %s %s | magic=%s | ST(%d,%.2f,%s) | EMA(%d,%d,bothSlopes=%s) | entry=%s | buy=%s sell=%s | EMAcrossExit=%s | HTF=%s | SMC=%s | spreadFilter=%s max=%d | risk=%s pct=%.2f fixed=%.2f maxLots=%.2f maxPos=%d | expSizing=%s minSamples=%d probePct=%.2f%% maxMargin=%.1f%% | SL=%s %.2f/%.2f | TP=%s %.2f/%.3f/%.2f | dailyLoss=%s %.2f%% close=%s | hedge=%s | lock=%s(%ds) | ablation=%s quietBarLog=%s",
                                     _Symbol, EnumToString(_Period), IntegerToString(InpMagicNumber),
                                     InpStAtrPeriod, InpStMultiplier, EnumToString(InpStPriceSource),
                                     InpEmaFastPeriod, InpEmaSlowPeriod, OnOff(InpRequireBothSlopes),
@@ -900,7 +932,8 @@ int OnInit()
                                     EnumToString(InpTpMode), InpTpRiskReward, InpTpAtrMultiplier, InpTpFixedPoints,
                                     OnOff(InpUseDailyLossLimit), InpDailyLossLimitPct, OnOff(InpCloseOnDailyLoss),
                                     (g_isHedging ? "hedging" : "netting"),
-                                    OnOff(InpEnableChartLock), InpLockTimeoutSeconds));
+                                    OnOff(InpEnableChartLock), InpLockTimeoutSeconds,
+                                    EnumToString(InpAblationMode), OnOff(InpQuietBarLog)));
 
    g_log.Info("INIT", StringFormat("Account=%s leverage=1:%d balance=%.2f equity=%.2f currency=%s",
                                     IntegerToString(login),

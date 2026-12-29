@@ -23,6 +23,9 @@ input ENUM_ENTRY_MODE     InpEntryMode          = ENTRY_FLIP_ONLY;  // Entry tri
 input bool                InpExitOnEmaCross     = false;           // Optional: also close own positions on opposite EMA trend
 input int                 InpCooldownSeconds    = 0;               // Minimum seconds between new entries (0 = off)
 
+input group "=== 03b Research Ablation (diagnostic only; default = v1.11) ==="
+input ENUM_ABLATION_MODE  InpAblationMode       = ABLATION_BASELINE; // P2.5 arm: 0=A..5=F (0 = v1.11 baseline)
+
 input group "=== 04 Optional Filters ==="
 input ENUM_HTF_FILTER_MODE InpHtfMode           = HTF_FILTER_OFF;  // Higher-timeframe EMA filter
 input ENUM_TIMEFRAMES      InpHtfTimeframe       = PERIOD_H1;       // Higher timeframe (must exceed chart TF)
@@ -74,5 +77,6 @@ input int                 InpLockTimeoutSeconds = 15;              // Lock heart
 input group "=== 09 Logging ==="
 input bool                InpEnableJournal      = true;            // Write CSV journal to Common\Files\SMCTrend
 input bool                InpVerboseLog         = false;           // Verbose signal diagnostics
+input bool                InpQuietBarLog        = false;           // Suppress per-bar SIGNAL logs (research only; no trading effect)
 
 #endif // SMCTREND_INPUTS_MQH

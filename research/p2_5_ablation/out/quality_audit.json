@@ -1,0 +1,3373 @@
+{
+  "a_check_2023": {
+    "report": "D:\\DeepSeek_works\\tmp\\mq5build\\runs\\p25_A_check_2023\\smc_ablation_report.htm",
+    "report_trades": 3565,
+    "report_total_net_profit": -301.83,
+    "report_profit_factor": 0.75,
+    "report_bars": 369090.0,
+    "report_ticks": 1460588.0,
+    "report_leverage": "1:1000",
+    "report_quality": "100%",
+    "report_ablation_input": "0",
+    "p2a_trades": 3565,
+    "p2a_total_net_profit": -301.83,
+    "p2a_profit_factor": 0.75,
+    "parsed_trades": 3565,
+    "log_open_lines": 3565,
+    "sum_net_usd": -301.83,
+    "pass": true
+  },
+  "runs": {
+    "A_2021": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2021.01.01 - 2021.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=0 expected=0"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'HG\\t0\\t20:25:32.660\\tCore 01\\t2021.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=4138"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=4138, parsed=4138"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=4138, log_lines=4138"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=4138, parsed=4138"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=4138, parsed=4138"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 4138, 'fallback': 0, 'expectancy_events': 4138, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=1.3"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=4138, max_abs_diff=0.0072R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-413.23, report=-413.23, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "A_2022": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2022.01.01 - 2022.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=0 expected=0"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'LI\\t0\\t20:20:42.359\\tCore 01\\t2022.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=3734"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=3734, parsed=3734"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=3734, log_lines=3734"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=3734, parsed=3734"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=3733, parsed=3733"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 3733, 'fallback': 1, 'expectancy_events': 3733, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=3733, max_abs_diff=0.0091R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-267.63, report=-267.63, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "A_2023": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2023.01.01 - 2023.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=0 expected=0"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'KI\\t0\\t20:21:01.373\\tCore 01\\t2023.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=3596"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=3596, parsed=3596"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=3596, log_lines=3596"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=3596, parsed=3596"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=3596, parsed=3596"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 3596, 'fallback': 0, 'expectancy_events': 3596, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=3596, max_abs_diff=0.0094R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-337.92, report=-337.92, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "A_2024": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2024.01.01 - 2024.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=0 expected=0"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'LH\\t0\\t20:26:22.405\\tCore 01\\t2024.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=3643"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=3643, parsed=3643"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=3643, log_lines=3643"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=3643, parsed=3643"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=3643, parsed=3643"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 3643, 'fallback': 0, 'expectancy_events': 3643, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.93"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=3643, max_abs_diff=0.0097R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-280.90, report=-280.90, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "A_2025": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2025.01.01 - 2025.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=0 expected=0"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'QF\\t0\\t20:27:07.292\\tCore 01\\t2025.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=3475"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=3475, parsed=3475"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=3475, log_lines=3475"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=3475, parsed=3475"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=3475, parsed=3475"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 3475, 'fallback': 0, 'expectancy_events': 3475, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.95"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=3475, max_abs_diff=0.0099R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-442.59, report=-442.59, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "A_2026": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2026.01.01 - 2026.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=0 expected=0"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'QF\\t0\\t20:27:29.688\\tCore 01\\t2026.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=3715"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=3715, parsed=3715"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=3715, log_lines=3715"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=3715, parsed=3715"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=3714, parsed=3714"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 3714, 'fallback': 1, 'expectancy_events': 3714, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.92"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=3714, max_abs_diff=0.0101R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-359.66, report=-359.66, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "B_2021": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2021.01.01 - 2021.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=1 expected=1"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'PJ\\t0\\t20:28:52.018\\tCore 01\\t2021.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=1898"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=1898, parsed=1898"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=1898, log_lines=1898"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=1898, parsed=1898"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=1897, parsed=1897"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 1897, 'fallback': 1, 'expectancy_events': 1897, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=1.3"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=1897, max_abs_diff=0.0070R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-234.54, report=-234.54, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "B_2022": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2022.01.01 - 2022.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=1 expected=1"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'OR\\t0\\t20:29:08.047\\tCore 01\\t2022.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=2639"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=2639, parsed=2639"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=2639, log_lines=2639"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=2639, parsed=2639"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=2638, parsed=2638"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 2638, 'fallback': 1, 'expectancy_events': 2638, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=2638, max_abs_diff=0.0192R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-63.91, report=-63.91, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "B_2023": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2023.01.01 - 2023.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=1 expected=1"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'RF\\t0\\t20:30:06.089\\tCore 01\\t2023.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=2221"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=2221, parsed=2221"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=2221, log_lines=2221"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=2221, parsed=2221"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=2220, parsed=2220"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 2220, 'fallback': 1, 'expectancy_events': 2220, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=2220, max_abs_diff=0.0096R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-243.19, report=-243.19, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "B_2024": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2024.01.01 - 2024.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=1 expected=1"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'OH\\t0\\t20:30:47.365\\tCore 01\\t2024.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=2198"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=2198, parsed=2198"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=2198, log_lines=2198"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=2198, parsed=2198"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=2197, parsed=2197"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 2197, 'fallback': 1, 'expectancy_events': 2197, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.93"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=2197, max_abs_diff=0.0215R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-81.61, report=-81.61, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "B_2025": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2025.01.01 - 2025.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=1 expected=1"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'CO\\t0\\t20:31:04.568\\tCore 01\\t2025.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=2215"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=2215, parsed=2215"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=2215, log_lines=2215"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=2215, parsed=2215"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=2214, parsed=2214"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 2214, 'fallback': 1, 'expectancy_events': 2214, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.95"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=2214, max_abs_diff=0.0099R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-284.88, report=-284.88, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "B_2026": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2026.01.01 - 2026.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=1 expected=1"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'IF\\t0\\t20:31:28.055\\tCore 01\\t2026.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=1975"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=1975, parsed=1975"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=1975, log_lines=1975"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=1975, parsed=1975"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=1974, parsed=1974"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 1974, 'fallback': 1, 'expectancy_events': 1974, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.92"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=1974, max_abs_diff=0.0101R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-164.13, report=-164.13, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "C_2021": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2021.01.01 - 2021.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=2 expected=2"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'JS\\t0\\t20:32:11.959\\tCore 01\\t2021.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=7146"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=7146, parsed=7146"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=7146, log_lines=7146"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=7146, parsed=7146"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=7145, parsed=7145"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 7145, 'fallback': 1, 'expectancy_events': 7145, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=1.3"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=7145, max_abs_diff=0.0073R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-602.81, report=-602.81, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "C_2022": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2022.01.01 - 2022.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=2 expected=2"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'FF\\t0\\t20:33:06.359\\tCore 01\\t2022.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=7187"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=7187, parsed=7187"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=7187, log_lines=7187"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=7187, parsed=7187"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=7187, parsed=7187"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 7187, 'fallback': 0, 'expectancy_events': 7187, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=7187, max_abs_diff=0.0095R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-499.47, report=-499.47, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "C_2023": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2023.01.01 - 2023.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=2 expected=2"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'JH\\t0\\t20:33:46.196\\tCore 01\\t2023.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=7070"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=7070, parsed=7070"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=7070, log_lines=7070"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=7070, parsed=7070"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=7069, parsed=7069"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 7069, 'fallback': 1, 'expectancy_events': 7069, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=7069, max_abs_diff=0.0095R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-595.05, report=-595.05, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "C_2024": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2024.01.01 - 2024.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=2 expected=2"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'IH\\t0\\t20:34:27.594\\tCore 01\\t2024.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=7099"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=7099, parsed=7099"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=7099, log_lines=7099"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=7099, parsed=7099"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=7098, parsed=7098"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 7098, 'fallback': 1, 'expectancy_events': 7098, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.93"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=7098, max_abs_diff=0.0101R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-628.91, report=-628.91, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "C_2025": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2025.01.01 - 2025.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=2 expected=2"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'EH\\t0\\t20:35:09.101\\tCore 01\\t2025.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=6841"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=6841, parsed=6841"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=6841, log_lines=6841"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=6841, parsed=6841"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=6840, parsed=6840"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 6840, 'fallback': 1, 'expectancy_events': 6840, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.94"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=6840, max_abs_diff=0.0097R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-857.35, report=-857.35, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "C_2026": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2026.01.01 - 2026.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=2 expected=2"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'DH\\t0\\t20:35:49.062\\tCore 01\\t2026.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=6754"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=6754, parsed=6754"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=6754, log_lines=6754"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=6754, parsed=6754"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=6753, parsed=6753"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 6753, 'fallback': 1, 'expectancy_events': 6753, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.92"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=6753, max_abs_diff=0.0100R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-616.20, report=-616.20, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "D_2021": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2021.01.01 - 2021.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=3 expected=3"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'CK\\t0\\t20:37:20.632\\tCore 01\\t2021.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=5295"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=5295, parsed=5295"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=5295, log_lines=5295"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=5295, parsed=5295"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=5294, parsed=5294"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 5294, 'fallback': 1, 'expectancy_events': 5294, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=1.3"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=5294, max_abs_diff=0.0072R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-438.96, report=-438.96, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "D_2022": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2022.01.01 - 2022.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=3 expected=3"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'IF\\t0\\t20:37:40.396\\tCore 01\\t2022.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=5393"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=5393, parsed=5393"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=5393, log_lines=5393"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=5393, parsed=5393"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=5393, parsed=5393"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 5393, 'fallback': 0, 'expectancy_events': 5393, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=5393, max_abs_diff=0.0095R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-365.33, report=-365.33, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "D_2023": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2023.01.01 - 2023.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=3 expected=3"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'MF\\t0\\t20:37:57.351\\tCore 01\\t2023.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=5341"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=5341, parsed=5341"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=5341, log_lines=5341"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=5341, parsed=5341"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=5340, parsed=5340"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 5340, 'fallback': 1, 'expectancy_events': 5340, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=5340, max_abs_diff=0.0095R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-428.97, report=-428.97, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "D_2024": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2024.01.01 - 2024.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=3 expected=3"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'HF\\t0\\t20:38:17.334\\tCore 01\\t2024.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=5472"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=5472, parsed=5472"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=5472, log_lines=5472"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=5472, parsed=5472"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=5471, parsed=5471"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 5471, 'fallback': 1, 'expectancy_events': 5471, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.93"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=5471, max_abs_diff=0.0101R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-519.06, report=-519.06, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "D_2025": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2025.01.01 - 2025.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=3 expected=3"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'QF\\t0\\t20:38:39.345\\tCore 01\\t2025.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=5248"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=5248, parsed=5248"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=5248, log_lines=5248"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=5248, parsed=5248"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=5247, parsed=5247"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 5247, 'fallback': 1, 'expectancy_events': 5247, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.94"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=5247, max_abs_diff=0.0097R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-635.61, report=-635.61, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "D_2026": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2026.01.01 - 2026.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=3 expected=3"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'DF\\t0\\t20:38:58.801\\tCore 01\\t2026.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=5127"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=5127, parsed=5127"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=5127, log_lines=5127"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=5127, parsed=5127"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=5126, parsed=5126"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 5126, 'fallback': 1, 'expectancy_events': 5126, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.92"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=5126, max_abs_diff=0.0100R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-524.55, report=-524.55, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "E_2021": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2021.01.01 - 2021.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=4 expected=4"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'IF\\t0\\t20:39:17.366\\tCore 01\\t2021.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=9218"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=9218, parsed=9218"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=9218, log_lines=9218"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=9218, parsed=9218"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=9218, parsed=9218"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 9218, 'fallback': 0, 'expectancy_events': 9218, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=1.34"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=9218, max_abs_diff=0.0069R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.65, report=-997.65, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "E_2022": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2022.01.01 - 2022.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=4 expected=4"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'EF\\t0\\t20:39:44.345\\tCore 01\\t2022.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=10636"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=10636, parsed=10636"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=10636, log_lines=10636"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=10636, parsed=10636"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=10636, parsed=10636"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 10636, 'fallback': 0, 'expectancy_events': 10636, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=10636, max_abs_diff=0.0094R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.16, report=-997.16, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "E_2023": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2023.01.01 - 2023.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=4 expected=4"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'PF\\t0\\t20:40:51.240\\tCore 01\\t2023.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=10618"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=10618, parsed=10618"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=10618, log_lines=10618"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=10618, parsed=10618"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=10618, parsed=10618"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 10618, 'fallback': 0, 'expectancy_events': 10618, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=10618, max_abs_diff=0.0096R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.19, report=-997.19, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "E_2024": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2024.01.01 - 2024.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=4 expected=4"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'IH\\t0\\t20:42:42.082\\tCore 01\\t2024.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=10546"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=10546, parsed=10546"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=10546, log_lines=10546"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=10546, parsed=10546"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=10546, parsed=10546"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 10546, 'fallback': 0, 'expectancy_events': 10546, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.93"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=10546, max_abs_diff=0.0099R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.16, report=-997.16, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "E_2025": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2025.01.01 - 2025.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=4 expected=4"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'QH\\t0\\t20:43:26.527\\tCore 01\\t2025.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=9589"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=9589, parsed=9589"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=9589, log_lines=9589"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=9589, parsed=9589"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=9589, parsed=9589"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 9589, 'fallback': 0, 'expectancy_events': 9589, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.94"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=9589, max_abs_diff=0.0098R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.52, report=-997.52, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "E_2026": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2026.01.01 - 2026.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=4 expected=4"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'CF\\t0\\t20:43:49.532\\tCore 01\\t2026.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=9582"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=9582, parsed=9582"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=9582, log_lines=9582"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=9582, parsed=9582"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=9582, parsed=9582"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 9582, 'fallback': 0, 'expectancy_events': 9582, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.92"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=9582, max_abs_diff=0.0100R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.40, report=-997.40, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "F_2021": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2021.01.01 - 2021.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=5 expected=5"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'GH\\t0\\t20:45:12.285\\tCore 01\\t2021.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=8851"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=8851, parsed=8851"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=8851, log_lines=8851"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=8851, parsed=8851"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=8851, parsed=8851"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 8851, 'fallback': 0, 'expectancy_events': 8851, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=1.34"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=8851, max_abs_diff=0.0069R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.17, report=-997.17, delta=-0.0000"
+        }
+      },
+      "errors": []
+    },
+    "F_2022": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2022.01.01 - 2022.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=5 expected=5"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'DH\\t0\\t20:45:54.586\\tCore 01\\t2022.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=10081"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=10081, parsed=10081"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=10081, log_lines=10081"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=10081, parsed=10081"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=10081, parsed=10081"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 10081, 'fallback': 0, 'expectancy_events': 10081, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=10081, max_abs_diff=0.0094R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.32, report=-997.32, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "F_2023": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2023.01.01 - 2023.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=5 expected=5"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'NO\\t0\\t20:46:17.510\\tCore 01\\t2023.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=10054"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=10054, parsed=10054"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=10054, log_lines=10054"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=10054, parsed=10054"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=10054, parsed=10054"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 10054, 'fallback': 0, 'expectancy_events': 10054, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.99"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=10054, max_abs_diff=0.0094R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.49, report=-997.49, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "F_2024": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2024.01.01 - 2024.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=5 expected=5"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'EH\\t0\\t20:46:59.752\\tCore 01\\t2024.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=9766"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=9766, parsed=9766"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=9766, log_lines=9766"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=9766, parsed=9766"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=9766, parsed=9766"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 9766, 'fallback': 0, 'expectancy_events': 9766, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.93"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=9766, max_abs_diff=0.0098R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.62, report=-997.62, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "F_2025": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2025.01.01 - 2025.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=5 expected=5"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'LF\\t0\\t20:47:25.011\\tCore 01\\t2025.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=9209"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=9209, parsed=9209"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=9209, log_lines=9209"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=9209, parsed=9209"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=9209, parsed=9209"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 9209, 'fallback': 0, 'expectancy_events': 9209, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.94"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=9209, max_abs_diff=0.0098R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.40, report=-997.40, delta=0.0000"
+        }
+      },
+      "errors": []
+    },
+    "F_2026": {
+      "checks": {
+        "leverage_report": {
+          "ok": true,
+          "detail": "report=1:1000"
+        },
+        "leverage_log": {
+          "ok": true,
+          "detail": "log={'account': '53210045', 'leverage': 1000, 'balance': 1000.0, 'equity': 1000.0, 'currency': 'USD'}"
+        },
+        "initial_deposit": {
+          "ok": true,
+          "detail": "report=1000.0"
+        },
+        "quality_100": {
+          "ok": true,
+          "detail": "report=100%"
+        },
+        "symbol_USDJPY": {
+          "ok": true,
+          "detail": "report=USDJPY"
+        },
+        "period_M1": {
+          "ok": true,
+          "detail": "report=M1 (2026.01.01 - 2026.12.31)"
+        },
+        "expert": {
+          "ok": true,
+          "detail": "report=SMC_Trend_EA"
+        },
+        "ablation_input": {
+          "ok": true,
+          "detail": "report=5 expected=5"
+        },
+        "ea_version": {
+          "ok": true,
+          "detail": "log={'version': '1.12', 'line': 'EH\\t0\\t20:48:11.312\\tCore 01\\t2026.01.01 00:00:00   [SMCTrend][INFO][INIT] SMC Trend EA v1.12 on USDJPY PERIOD_M1 | magic=20261228 | ST(10,3.00,ST_SOURCE_HL2) | EMA(20,50,bothSlopes=on) | entry=ENTRY_FLIP_ONLY | buy=on sell=on | EMAcrossExit=off | HTF=off | SMC=SMC_MODE_OFF | spreadFilter=on max=20 | ri'}"
+        },
+        "report_trades_positive": {
+          "ok": true,
+          "detail": "report=9275"
+        },
+        "report_vs_parsed_trades": {
+          "ok": true,
+          "detail": "report=9275, parsed=9275"
+        },
+        "report_vs_log_open_lines": {
+          "ok": true,
+          "detail": "report=9275, log_lines=9275"
+        },
+        "log_open_lines_parsed": {
+          "ok": true,
+          "detail": "log_lines=9275, parsed=9275"
+        },
+        "expectancy_lines_parsed": {
+          "ok": true,
+          "detail": "lines=9275, parsed=9275"
+        },
+        "pairing_quality": {
+          "ok": true,
+          "detail": "pairing={'expectancy_matched': 9275, 'fallback': 0, 'expectancy_events': 9275, 'expectancy_unmatched': 0}"
+        },
+        "tickets_match": {
+          "ok": true,
+          "detail": "missing=[](0), extra=[](0)"
+        },
+        "directions_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "lots_match": {
+          "ok": true,
+          "detail": "log lots vs report lots"
+        },
+        "open_times_match": {
+          "ok": true,
+          "detail": "mismatch count=0"
+        },
+        "risk_positive": {
+          "ok": true,
+          "detail": "min risk=0.92"
+        },
+        "expectancy_R_matches": {
+          "ok": true,
+          "detail": "matched=9275, max_abs_diff=0.0100R"
+        },
+        "net_sum_matches_report": {
+          "ok": true,
+          "detail": "sum=-997.27, report=-997.27, delta=0.0000"
+        }
+      },
+      "errors": []
+    }
+  },
+  "errors_by_run": {},
+  "all_main_runs_present": true,
+  "main_runs_with_errors": []
+}

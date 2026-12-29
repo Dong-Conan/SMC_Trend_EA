@@ -12,3 +12,6 @@ __pycache__/
 
 # Optional local venue artifacts (kept out of the repo)
 dist/*.zip
+
+# Large derived trade-level cache (reproducible with research/p2_5_ablation/analyze_ablation.py)
+research/p2_5_ablation/out/trades_ablation.csv

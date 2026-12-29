@@ -3,10 +3,11 @@
 > SMC Trend EA 是一个运行在 MetaTrader 5 上的自动交易程序（EA）：以 **SuperTrend 趋势方向 + EMA 趋势排列** 为主信号，可选叠加 **高时间框架（HTF）EMA**、**点差过滤** 与 **EA 原生 SMC 过滤**；按下单前风险预算计算手数，随单附带服务端止损/止盈，并在 SuperTrend 反向翻转（或可选 EMA 反向）时离场。
 
 - 规格基线：[docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md)（实现与验收的唯一基线）
-- 当前状态：**v1.11 已通过编译（0 errors / 0 warnings，最新重编译 140,092 bytes）和第 3 轮 USDJPY M1 回测。v1.11 调整期望值自适应规则：前 15 笔已平仓交易只积累样本、不闸门不缩放；满 15 笔后 E>0 按 E[R] 缩放风险，E≤0 时禁止正常仓位但允许 1 笔小仓试探（默认 0.10% 净值、最低手数保底），以便样本继续积累并恢复。** 最新预设回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68：规则可连续运行、不再出现吸收态，但策略仍为负期望，不可据此认为已盈利或直接用于真实资金。测试器杠杆参数已修正（旧 runner 写裸 `Leverage=1000` 被 MT5 忽略回退为 1:500），修复后 `p2a_leverage_probe` 真实 1:1000 复核为 1,151 笔、净 -100.84 USD、PF 0.68，与 P1 基线一致。
+- 当前状态：**产品默认行为仍为 v1.11；研究版 v1.12 仅在 v1.11 上新增两个默认关闭的研究/日志开关（`InpAblationMode=0`、`InpQuietBarLog=false`），默认路径与 v1.11 一致，编译 0 errors / 0 warnings（`dist/SMC_Trend_EA.ex5`，142,596 bytes）。** v1.11 调整期望值自适应规则：前 15 笔已平仓交易只积累样本、不闸门不缩放；满 15 笔后 E>0 按 E[R] 缩放风险，E≤0 时禁止正常仓位但允许 1 笔小仓试探（默认 0.10% 净值、最低手数保底），以便样本继续积累并恢复。最新预设回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68：规则可连续运行、不再出现吸收态，但策略仍为负期望，不可据此认为已盈利或直接用于真实资金。测试器杠杆参数已修正（旧 runner 写裸 `Leverage=1000` 被 MT5 忽略回退为 1:500），修复后 `p2a_leverage_probe` 真实 1:1000 复核为 1,151 笔、净 -100.84 USD、PF 0.68，与 P1 基线一致。
 - P0 前置研究（2026-12-29，只读、未改 EA）：退出 MFE/MAE 与 SuperTrend 反转后的 5/15/30/60/120 分钟/持有到 TP-SL 反事实事件研究表明，全局延迟平仓均不显著，唯一较弱候选是“弱盈利仓位（MFE≤0.5R）有条件多持有一段时间”，尚需 P1 离线验证；详见 [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md)。
 - P1 预注册研究（2026-12-29，只读、未改 EA）：对弱盈利 ST_REVERSE 仓位检验“延迟 60 分钟”（B）与“延迟 60 分钟 + 成本感知保本守卫”（C）。两者均未通过锁定的 OOS 门槛（B：Δ净 +21.62 USD，但单笔 Δnet_R 95% CI 下界 -0.0062R；C：OOS Δ净 -0.85 USD）；按预注册判定不进入 P2、不改退出逻辑。详见 [docs/P1_EXIT_AB_REPORT.md](docs/P1_EXIT_AB_REPORT.md) 与 [docs/P1_PREREGISTRATION.md](docs/P1_PREREGISTRATION.md)。
 - P2A 交易归因（2026-12-29，只读、未改 EA）：四个“每年新注入 1,000 USD”的独立年度回测（USDJPY M1，真实 1:1000，v1.11 默认参数，2023–2026）共 **14,382 笔**，**四年全部亏损**，合计净 -1,386.04 USD、PF 0.691；单笔净 R 均值 **-0.0991R**（95% CI [-0.1102R, -0.0874R]），显式成本 +0.0806R/笔、价格毛均值 -0.0185R；**没有任何事前分组通过正期望候选门槛**。详见 [docs/P2A_ATTRIBUTION_REPORT.md](docs/P2A_ATTRIBUTION_REPORT.md) 与 [docs/P2A_PREREGISTRATION.md](docs/P2A_PREREGISTRATION.md)。
+- P2.5 SuperTrend 消融（2026-12-29，诊断性研究，未改默认交易行为）：6 个实验臂 × 6 个年度（2021–2026，每年独立 1,000 USD、真实杠杆 1:1000）共 **36 个有效运行、226,845 笔已平仓交易**，质量审计 792/792 项通过。**六个臂全部为负期望，没有任何臂通过预注册的 OOS 正期望门槛**；关闭 ST 反转出场（B vs A）的每笔差异不显著（OOS +0.0120R，95% CI [-0.0135R, +0.0378R]），ST 翻转 vs 纯 EMA 交叉（B−C）与 ST 方向过滤（D−C）均无显著增量；EMA 过滤只减少换手与亏损速度，不创造正优势；显式成本约 0.064–0.082R/笔，高于可见的毛优势。默认 EA 与预设保持不变（`InpAblationMode=0`）。详见 [docs/P2_5_ABLATION_REPORT.md](docs/P2_5_ABLATION_REPORT.md) 与 [docs/P2_5_ABLATION_PREREGISTRATION.md](docs/P2_5_ABLATION_PREREGISTRATION.md)。
 
 ---
 
@@ -212,6 +213,8 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 | [docs/P1_EXIT_AB_REPORT.md](docs/P1_EXIT_AB_REPORT.md) | P1 研究报告：A/B/C 事件级对照结果与 OOS 门槛判定（只读，未改交易逻辑） |
 | [docs/P2A_PREREGISTRATION.md](docs/P2A_PREREGISTRATION.md) | P2A 归因分析设计（运行前起草、未单独提交锁定；含执行后注记） |
 | [docs/P2A_ATTRIBUTION_REPORT.md](docs/P2A_ATTRIBUTION_REPORT.md) | P2A 交易归因报告：2023–2026 四个年度独立回测、14,382 笔、成本拆解与候选筛选（只读，未改交易逻辑） |
+| [docs/P2_5_ABLATION_PREREGISTRATION.md](docs/P2_5_ABLATION_PREREGISTRATION.md) | P2.5 SuperTrend 消融预注册（运行前提交，冻结六臂、OOS/复制期、统计方法与正期望门槛） |
+| [docs/P2_5_ABLATION_REPORT.md](docs/P2_5_ABLATION_REPORT.md) | P2.5 消融实验报告：6 臂 × 6 年 36 个独立年度回测结果、预注册对比、质量审计与判定（诊断性，不改默认） |
 
 ---
 
@@ -223,7 +226,7 @@ SMC_Trend_EA/
 ├─ presets/    USDJPY M1 / M5 参数预设（.set，v1.11 默认：翻转 + 固定 150 points 止损 + 期望值自适应（最小样本 15、试探风险 0.10%）+ 35% 保证金上限）
 ├─ tests/      逻辑测试与参考实现
 ├─ tools/      构建/测试辅助工具
-├─ research/   只读研究脚本与结果（P0 退出事件研究、P1 预注册 A/B/C 对照、P2A 交易归因）
+├─ research/   只读研究脚本与结果（P0 退出事件研究、P1 预注册 A/B/C 对照、P2A 交易归因、P2.5 ST 消融）
 ├─ docs/       规格、调研与用户文档
 └─ dist/       编译输出（若已生成）
 ```
