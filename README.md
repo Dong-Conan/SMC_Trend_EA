@@ -3,9 +3,10 @@
 > SMC Trend EA 是一个运行在 MetaTrader 5 上的自动交易程序（EA）：以 **SuperTrend 趋势方向 + EMA 趋势排列** 为主信号，可选叠加 **高时间框架（HTF）EMA**、**点差过滤** 与 **EA 原生 SMC 过滤**；按下单前风险预算计算手数，随单附带服务端止损/止盈，并在 SuperTrend 反向翻转（或可选 EMA 反向）时离场。
 
 - 规格基线：[docs/STRATEGY_SPEC.md](docs/STRATEGY_SPEC.md)（实现与验收的唯一基线）
-- 当前状态：**v1.11 已通过编译（0 errors / 0 warnings，最新重编译 140,092 bytes）和第 3 轮 USDJPY M1 回测。v1.11 调整期望值自适应规则：前 15 笔已平仓交易只积累样本、不闸门不缩放；满 15 笔后 E>0 按 E[R] 缩放风险，E≤0 时禁止正常仓位但允许 1 笔小仓试探（默认 0.10% 净值、最低手数保底），以便样本继续积累并恢复。** 最新回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD，请求 1:1000、沙盒报告显示 1:500）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68：规则可连续运行、不再出现吸收态，但策略仍为负期望，不可据此认为已盈利或直接用于真实资金。
+- 当前状态：**v1.11 已通过编译（0 errors / 0 warnings，最新重编译 140,092 bytes）和第 3 轮 USDJPY M1 回测。v1.11 调整期望值自适应规则：前 15 笔已平仓交易只积累样本、不闸门不缩放；满 15 笔后 E>0 按 E[R] 缩放风险，E≤0 时禁止正常仓位但允许 1 笔小仓试探（默认 0.10% 净值、最低手数保底），以便样本继续积累并恢复。** 最新预设回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68：规则可连续运行、不再出现吸收态，但策略仍为负期望，不可据此认为已盈利或直接用于真实资金。测试器杠杆参数已修正（旧 runner 写裸 `Leverage=1000` 被 MT5 忽略回退为 1:500），修复后 `p2a_leverage_probe` 真实 1:1000 复核为 1,151 笔、净 -100.84 USD、PF 0.68，与 P1 基线一致。
 - P0 前置研究（2026-12-29，只读、未改 EA）：退出 MFE/MAE 与 SuperTrend 反转后的 5/15/30/60/120 分钟/持有到 TP-SL 反事实事件研究表明，全局延迟平仓均不显著，唯一较弱候选是“弱盈利仓位（MFE≤0.5R）有条件多持有一段时间”，尚需 P1 离线验证；详见 [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md)。
 - P1 预注册研究（2026-12-29，只读、未改 EA）：对弱盈利 ST_REVERSE 仓位检验“延迟 60 分钟”（B）与“延迟 60 分钟 + 成本感知保本守卫”（C）。两者均未通过锁定的 OOS 门槛（B：Δ净 +21.62 USD，但单笔 Δnet_R 95% CI 下界 -0.0062R；C：OOS Δ净 -0.85 USD）；按预注册判定不进入 P2、不改退出逻辑。详见 [docs/P1_EXIT_AB_REPORT.md](docs/P1_EXIT_AB_REPORT.md) 与 [docs/P1_PREREGISTRATION.md](docs/P1_PREREGISTRATION.md)。
+- P2A 交易归因（2026-12-29，只读、未改 EA）：四个“每年新注入 1,000 USD”的独立年度回测（USDJPY M1，真实 1:1000，v1.11 默认参数，2023–2026）共 **14,382 笔**，**四年全部亏损**，合计净 -1,386.04 USD、PF 0.691；单笔净 R 均值 **-0.0991R**（95% CI [-0.1102R, -0.0874R]），显式成本 +0.0806R/笔、价格毛均值 -0.0185R；**没有任何事前分组通过正期望候选门槛**。详见 [docs/P2A_ATTRIBUTION_REPORT.md](docs/P2A_ATTRIBUTION_REPORT.md) 与 [docs/P2A_PREREGISTRATION.md](docs/P2A_PREREGISTRATION.md)。
 
 ---
 
@@ -159,7 +160,7 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 6. 观察"专家（Experts）"日志；CSV 日志写入公共目录 `Common\Files\SMCTrend`（可通过"文件 → 打开数据文件夹 → 公共文件"定位）。
 7. **不要**在已有其他 EA 的同一图表上追求"互不干扰"：本 EA 只管理本 Magic 的持仓，其他 EA 的订单不受影响；但若运行本 EA 的另一份副本，请给它设置**不同的 MagicNumber**。同一账户、同一品种只挂一张图表（锁会让多余实例成为只读观察者）。
 
-> 编译与测试状态以 [docs/TEST_REPORT.md](docs/TEST_REPORT.md) 为准：v1.11 编译通过（0 errors / 0 warnings，最新重编译 140,092 bytes），信号参考测试 13 passed、SMC 参考测试 54 tests OK；USDJPY M1 最新回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD，报告杠杆 1:500，默认参数）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68。期望值自适应让亏损较无模块的 -32.88% 收窄，但结果仍为负期望，不宣称策略已通过回测或可用于实盘。
+> 编译与测试状态以 [docs/TEST_REPORT.md](docs/TEST_REPORT.md) 为准：v1.11 编译通过（0 errors / 0 warnings，最新重编译 140,092 bytes），信号参考测试 13 passed、SMC 参考测试 54 tests OK；USDJPY M1 最新预设回测（2026.09.01–2026.12.20，Model 1，初始 1,000 USD，默认参数）成交 1,151 笔，期末 899.23 USD（-10.08%），最大净值回撤 10.52%，盈利因子 0.68。测试器杠杆参数已修正，真实 1:1000 复核（`p2a_leverage_probe`）为 1,151 笔、净 -100.84 USD、PF 0.68。期望值自适应让亏损较无模块的 -32.88% 收窄，但结果仍为负期望，不宣称策略已通过回测或可用于实盘。
 
 ---
 
@@ -209,6 +210,8 @@ rawShort = (SuperTrend 方向 == -1) && EMA 空头 && HTF 允许空 && SMC 允�
 | [docs/P0_EXIT_STUDY_REPORT.md](docs/P0_EXIT_STUDY_REPORT.md) | P0 前置研究：退出 MFE/MAE 与 SuperTrend 反转反事实分析（只读，未改交易逻辑） |
 | [docs/P1_PREREGISTRATION.md](docs/P1_PREREGISTRATION.md) | P1 退出规则 A/B/C 预注册（运行前提交，锁定规则、样本外门槛与判定口径） |
 | [docs/P1_EXIT_AB_REPORT.md](docs/P1_EXIT_AB_REPORT.md) | P1 研究报告：A/B/C 事件级对照结果与 OOS 门槛判定（只读，未改交易逻辑） |
+| [docs/P2A_PREREGISTRATION.md](docs/P2A_PREREGISTRATION.md) | P2A 归因分析设计（运行前起草、未单独提交锁定；含执行后注记） |
+| [docs/P2A_ATTRIBUTION_REPORT.md](docs/P2A_ATTRIBUTION_REPORT.md) | P2A 交易归因报告：2023–2026 四个年度独立回测、14,382 笔、成本拆解与候选筛选（只读，未改交易逻辑） |
 
 ---
 
@@ -220,7 +223,7 @@ SMC_Trend_EA/
 ├─ presets/    USDJPY M1 / M5 参数预设（.set，v1.11 默认：翻转 + 固定 150 points 止损 + 期望值自适应（最小样本 15、试探风险 0.10%）+ 35% 保证金上限）
 ├─ tests/      逻辑测试与参考实现
 ├─ tools/      构建/测试辅助工具
-├─ research/   只读研究脚本与结果（P0 退出事件研究、P1 预注册 A/B/C 对照）
+├─ research/   只读研究脚本与结果（P0 退出事件研究、P1 预注册 A/B/C 对照、P2A 交易归因）
 ├─ docs/       规格、调研与用户文档
 └─ dist/       编译输出（若已生成）
 ```
