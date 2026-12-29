@@ -218,7 +218,8 @@ $ini = @(
   ('Optimization=' + $Optimization),
   ('Deposit=' + $Deposit.ToString([System.Globalization.CultureInfo]::InvariantCulture)),
   ('Currency=' + $Currency),
-  ('Leverage=' + $Leverage),
+  # MT5 tester.ini expects the ratio form "1:1000" (a bare integer is ignored).
+  ('Leverage=1:' + $Leverage),
   'ExecutionMode=0',
   'Visual=0',
   'ShutdownTerminal=1',
